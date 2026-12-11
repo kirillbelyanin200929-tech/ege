@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ЕГЭ: подготовка</title>
-<meta name="claude:search" content="Онлайн-школа для подготовки к ЕГЭ по одиннадцати предметам: курсы из модулей и уроков, у каждого урока — видео, которое ведёт живой преподаватель (YouTube), плюс дополнительные вебинары и свои ссылки с любого сайта, текстовые конспекты без озвучки, формулы, домашние задания с проверкой, тренировка и план на неделю. Без дедлайнов, жизней и штрафов: всё открыто сразу. Личный кабинет с прогрессом, боковое меню на компьютере и нижняя панель на телефоне, оформление в духе школьной тетради в клетку с синей ручкой и жёлтым маркером.">
+<meta name="description" content="Бесплатная подготовка к ЕГЭ по 11 предметам: видеоуроки репетиторов, конспекты, формулы, домашка с проверкой и тренировка. Без дедлайнов и жизней, работает без интернета.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ЕГЭ: подготовка">
+<meta property="og:description" content="Бесплатно: видеоуроки по всем 11 предметам ЕГЭ, конспекты, формулы, домашка с проверкой. Можно установить на телефон и компьютер.">
+<meta property="og:image" content="https://kirillbelyanin200929-tech.github.io/ege/icons/icon-512.png">
+<meta property="og:url" content="https://kirillbelyanin200929-tech.github.io/ege/">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f3bb3">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
@@ -21,7 +26,9 @@
    COLOUR white paper, ballpoint blue #1f3bb3 for the shell, highlighter yellow #ffe14a, margin red #e0393e; night: navy paper
    TYPE Unbounded for headings, Golos Text for text
    LAYOUT desktop: blue sidebar + content; phone: top bar + bottom tab bar, video first */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1430);--paper:light-dark(#f4f6ff,#161c40);--grid:light-dark(#e1e6fb,#242b5a);--ink:light-dark(#141a33,#e9ecff);--soft:light-dark(#555d7d,#a9b0d6);--blue:light-dark(#1f3bb3,#8ea2ff);--band:#1f3bb3;--red:light-dark(#e0393e,#ff6b6f);--hi:#ffe14a;--ok:light-dark(#127a4a,#5fd69c);--line:light-dark(#d6dbef,#2c3466)}
+:root{color-scheme:light dark;--bg:#ffffff;--paper:#f4f6ff;--grid:#e1e6fb;--ink:#141a33;--soft:#555d7d;--blue:#1f3bb3;--band:#1f3bb3;--red:#e0393e;--hi:#ffe14a;--ok:#127a4a;--line:#d6dbef;--focus:#1f3bb3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1430;--paper:#161c40;--grid:#242b5a;--ink:#e9ecff;--soft:#a9b0d6;--blue:#8ea2ff;--red:#ff6b6f;--ok:#5fd69c;--line:#2c3466;--focus:#ffe14a}}
+:root[data-theme=dark]{--bg:#0f1430;--paper:#161c40;--grid:#242b5a;--ink:#e9ecff;--soft:#a9b0d6;--blue:#8ea2ff;--red:#ff6b6f;--ok:#5fd69c;--line:#2c3466;--focus:#ffe14a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -30,7 +37,8 @@ h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;font-weight:700;line-heig
 a{color:var(--blue)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.side :focus-visible,.tabbar :focus-visible,.chead :focus-visible,.lv :focus-visible,.vp :focus-visible,.upd :focus-visible,.cover:focus-visible{outline-color:#ffe14a}
 .grid-bg{background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:22px 22px}
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
 .side{background:var(--band);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 14px;gap:4px}
@@ -44,7 +52,6 @@ button{cursor:pointer}
 .nav.cur{background:#fff;color:#1f3bb3}
 .side .bottom{margin-top:auto;display:grid;gap:8px}
 .side small{color:#cfd6ff;font-size:13px;padding:0 8px}
-.inst{min-height:44px;border-radius:10px;border:0;background:var(--hi);color:#141a33;font-weight:600}
 .content{min-height:100%;display:flex;flex-direction:column}
 .topbar{display:flex;gap:12px;align-items:center;padding:14px max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:20}
 .mlogo{display:none}
@@ -76,15 +83,16 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 .stat b{display:block;font:700 clamp(26px,3vw,34px)/1.1 Unbounded,sans-serif;color:var(--blue)}
 .stat span{color:var(--soft);font-size:14px}
 .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.course{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);position:relative}
-.course:hover{border-color:var(--blue)}
-.course h3{font-size:18px}
+.course{border:1px solid var(--line);border-radius:16px;background:var(--bg);position:relative}
+.clink{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);padding:16px;border-radius:16px;height:100%}
+.course:hover,.course:focus-within{border-color:var(--blue)}
+.course h3{font-size:18px;padding-right:40px}
 .course .meta{font-size:14px;color:var(--soft)}
 .cells{display:flex;flex-wrap:wrap;gap:4px}
 .cell{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--grid);background:var(--paper);position:relative}
 .cell.on{background:var(--blue);border-color:var(--blue)}
 .cell.hw::after{content:"";position:absolute;right:-3px;bottom:-3px;width:8px;height:8px;border-radius:50%;background:var(--hi);border:1.5px solid var(--bg)}
-.starb{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--line);border-radius:8px}
+.starb{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--soft);border-radius:8px}
 .starb.on{color:#e3b100}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .day{border:1px solid var(--line);border-radius:12px;padding:10px;min-height:120px;background:var(--bg)}
@@ -206,7 +214,7 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 @media(max-width:760px){.addw{grid-template-columns:minmax(0,1fr)}}
 .vp{position:fixed;z-index:70;background:#0d1230;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #0008;display:flex;flex-direction:column}
 .vp[hidden],.vpbg[hidden]{display:none}
-.vp.big{left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,94vw,calc((100vh - 120px)*16/9))}
+.vp.big{left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,94vw,calc((100vh - 110px)*16/9));width:min(1100px,94vw,calc((100dvh - 110px)*16/9))}
 .vp.mini{right:16px;bottom:16px;width:min(380px,calc(100vw - 32px))}
 .vpbg{position:fixed;inset:0;background:#0d1230c0;z-index:69}
 .vph{display:flex;align-items:center;gap:6px;padding:8px 10px}
@@ -216,7 +224,8 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 .vpf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vpn2{margin:0;padding:6px 12px 10px;font-size:12px;color:#cfd6ff}
 .vp.mini .vpn2{display:none}
-@media(max-width:900px){.vp.mini{right:8px;width:min(340px,calc(100vw - 16px));bottom:calc(70px + env(safe-area-inset-bottom,0px))}.vp.big{width:100vw;border-radius:0}}
+@media(max-width:900px){.vp.mini{right:8px;width:min(340px,calc(100vw - 16px));bottom:calc(70px + env(safe-area-inset-bottom,0px))}.vp.big{width:min(100vw,calc((100vh - 110px)*16/9));width:min(100vw,calc((100dvh - 110px)*16/9));border-radius:0}}
+@media(max-height:520px){.vp.big .vpn2{display:none}.vp.big{width:min(100vw,calc((100vh - 56px)*16/9));width:min(100vw,calc((100dvh - 56px)*16/9))}}
 .pwa{flex:none;margin-left:auto}@media(max-width:600px){.pwa{order:2;min-height:40px}.topbar .search{order:3}}
 .idlg{border:0;border-radius:18px;padding:0;max-width:min(520px,92vw);color:var(--ink);background:var(--bg);box-shadow:0 20px 60px #0006}
 .idlg::backdrop{background:#0d1230aa}
@@ -229,7 +238,6 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 .upd[hidden]{display:none}
 .upd span{font-size:14px}
 .upd .x{width:36px;height:36px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;font-size:18px}
-.updside{min-height:40px;border-radius:10px;border:1.5px solid #ffffff55;background:transparent;color:#fff;font-weight:600}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 .foot{color:var(--soft);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
@@ -258,6 +266,17 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
   .ftab tr{display:grid;border-bottom:1px solid var(--line);padding:6px 0}.ftab td{border:0;padding:3px 6px;width:auto!important}
   .les{padding:10px 12px}
 }
+@media(max-width:380px){
+  .tabbar{padding-left:2px;padding-right:2px}
+  .tabbar a{font-size:9.5px;letter-spacing:-.03em}
+  .tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lv .cover .pb,.lcov .pb{width:46px;height:46px;margin-bottom:78px}
+  .lv .cover .pb::after,.lcov .pb::after{border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
+  .cover .cap{padding:12px 10px 10px;gap:4px}
+  .cover .cap b{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cover .who{font-size:12px;padding:2px 8px}
+}
+.wkh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.cover .pb{transition:none}}
 </style>
 </head>
@@ -267,8 +286,7 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
     <a class="logo" href="#"><i></i><b>ЕГЭ: подготовка</b></a>
     <nav id="sideNav"></nav>
     <div class="bottom">
-      <button class="inst" id="instBtn" hidden>Установить на компьютер</button>
-      <button class="updside" id="updSide">⟳ Проверить обновления</button><small id="syncNote">Прогресс сохраняется в этом браузере</small>
+      <small id="syncNote">Прогресс сохраняется в этом браузере. Копию можно сохранить в файл на главной.</small>
     </div>
   </aside>
   <div class="content">
@@ -280,7 +298,7 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
   </div>
 </div>
 <nav class="tabbar" id="tabBar" aria-label="Разделы"></nav>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="upd" id="updBar" role="status" hidden><span id="updTxt">Доступно обновление</span><button class="btn hi" id="updGo">⟳ Обновить</button><button class="x" id="updX" aria-label="Позже">×</button></div>
 <dialog class="idlg" id="instDlg"><div class="in">
   <h3>Установить приложение</h3>
@@ -291,10 +309,10 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
   <div class="acts"><button class="btn fill" id="instClose">Понятно</button></div>
 </div></dialog>
 <div class="vpbg" id="vpbg" data-vp="min" hidden></div>
-<div class="vp big" id="vp" role="dialog" aria-label="Видеоплеер" hidden>
-  <div class="vph"><b id="vpT"></b><button id="vpMin" data-vp="min">Свернуть</button><a id="vpExt" href="#" target="_blank" rel="noopener" aria-label="Открыть на сайте">Открыть ↗</a><button data-vp="close" aria-label="Закрыть">×</button></div>
-  <div class="vpf"><iframe id="vpF" title="Видео" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <p class="vpn2">Видео не показывается или пишет «недоступно»? Нажми «Открыть ↗» — оно откроется на YouTube. Без VPN YouTube может не грузиться. «Свернуть» — читать конспект, пока идёт урок.</p>
+<div class="vp big" id="vp" role="dialog" aria-labelledby="vpT" hidden>
+  <div class="vph"><b id="vpT"></b><button id="vpMin" data-vp="min">Свернуть</button><a id="vpExt" href="#" target="_blank" rel="noopener" aria-label="Открыть на сайте">Открыть ↗</a><button id="vpX" data-vp="close" aria-label="Закрыть">×</button></div>
+  <div class="vpf"><iframe id="vpF" title="Видео" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p class="vpn2">Не показывается — открой на YouTube кнопкой «Открыть ↗» (может понадобиться VPN). «Свернуть» — читать конспект, пока идёт урок.</p>
 </div>
 
 <script src="data/a.js"></script>
@@ -303,7 +321,9 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 <script src="data/web.js"></script>
 <script>
 {
-const ORDER = ["rus","mat","fiz","inf","him","bio","obsh","ist","lit","geo","eng"];
+/* Версия: при выкладке меняй здесь, в CACHE в sw.js и в version.json */
+const APP_VERSION = "2026.12.12-1";
+const ORDER =["rus","mat","fiz","inf","him","bio","obsh","ist","lit","geo","eng"];
 const S = (window.EGE || []).slice().sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const byId = Object.fromEntries(S.map(s=>[s.id,s]));
 const KEY = "ege-prep-v1";
@@ -340,16 +360,18 @@ function websForLesson(l){
 }
 const YT = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 const RT = q => "https://rutube.ru/search/?query=" + encodeURIComponent(q);
-const db = {ref:null, timer:null};
 let lastSaved = "";
 function save(){
   const j = JSON.stringify(Object.assign({}, st, {t:0}));
   if (j === lastSaved) return;
   lastSaved = j; st.t = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {}
-  if (db.ref){ clearTimeout(db.timer); db.timer = setTimeout(()=>{ try { db.ref.set({s:JSON.stringify(st), t:st.t}).catch(()=>{}); } catch(e){} }, 1500); }
 }
-function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),1800); }
+/* Видео, у которых владелец запретил встраивание: у LESSON_VIDEO третий элемент, у WEB — noembed:1 */
+const NOEMBED = new Set();
+for (const v of Object.values(window.LESSON_VIDEO || {})) if (v[2]) NOEMBED.add(/^https?:/.test(v[1]) ? v[1] : "https://www.youtube.com/watch?v="+v[1]);
+for (const list of Object.values(WEB)) for (const w of list) if (w.noembed) NOEMBED.add(w.u);
+function toast(m){ const t=$("toast"); t.textContent=""; void t.offsetWidth; t.textContent=m; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),1800); }
 
 const tk = (s,id) => s.id + "." + id;
 const lessonsOf = s => s.topics.map((t,i)=>({s, id:t[0], name:t[1], mod:t[2], notes:t[3], n:i+1}));
@@ -365,16 +387,30 @@ const plural = (n,a,b,c) => { const m10=n%10,m100=n%100; return m10===1&&m100!==
 function nextLesson(s){ return lessonsOf(s).find(l=>!st.studied[tk(s,l.id)]) || lessonsOf(s)[0]; }
 
 function norm(v){ return String(v).toLowerCase().replace(/ё/g,"е").replace(/[−–—]/g,"-").replace(/,/g,".").replace(/\s*:\s*/g,":").replace(/\s+/g," ").replace(/[.!]+$/,"").trim(); }
+/* «121 000» → «121000»: пробелы между цифрами не считаются */
+const glue = s => s.replace(/(\d)\s+(?=\d)/g, "$1");
+/* кириллические двойники латинских букв (для ответов вида 2n4c) */
+const LAT = {"а":"a","с":"c","п":"n","о":"o","е":"e","р":"p","х":"x","к":"k","т":"t","в":"b","м":"m","н":"h","у":"y"};
+const NUM = /^[-+]?\d+(\.\d+)?$/;
+/* число, после которого только буквы, точки, %, ‰, ° (например «10%», «80 г», «1861 г.», «2 °c») */
+const NUM_UNIT = /^([-+]?\d+(?:\.\d+)?)\s*[a-zа-я.%‰°\s]*$/;
 function check(task, val){
-  const n = norm(val); if (!n) return null;
+  let n = norm(val); if (!n) return null;
+  if (task.lat) n = n.replace(/[а-я]/g, c => LAT[c] || c);
   return task.a.some(a => {
-    const m = norm(a);
+    let m = norm(a);
     if (task.any){ const d = n.replace(/\D/g,""); return d.length===m.length && d.split("").sort().join("")===m.split("").sort().join(""); }
     if (n === m) return true;
-    const num = /^[-+]?\d+(\.\d+)?$/;
-    return num.test(n) && num.test(m) && Math.abs(parseFloat(n)-parseFloat(m)) < 1e-9;
+    const ng = glue(n), mg = glue(m);
+    if (ng === mg) return true;
+    if (!NUM.test(mg)) return false;
+    const u = ng.match(NUM_UNIT);
+    return !!u && Math.abs(parseFloat(u[1])-parseFloat(mg)) < 1e-9;
   });
 }
+/* «Ответ запишите числом» — для расчётных заданий с числовым ответом */
+const CALC = new Set(["mat","fiz","inf","him","bio","geo"]);
+const askNum = (s,h) => !h.self && CALC.has(s.id) && h.a.every(a=>NUM.test(norm(a))) && !/числ|цифр/i.test(h.q);
 
 /* ---------- main lesson video (taught by a person) ---------- */
 const LV = window.LESSON_VIDEO || {};
@@ -383,13 +419,21 @@ function lessonVideo(l){
   if (v) return {k: /^https?:/.test(v[1]) && /list=/.test(v[1]) ? "pl" : "v", t:v[0], u: /^https?:/.test(v[1]) ? v[1] : "https://www.youtube.com/watch?v="+v[1], n:"Урок ведёт преподаватель", l:[l.id], s:l.s.id};
   const tagged = websOf(l.s).find(w=>w.l.includes(l.id) && w.k!=="ch");
   if (tagged) return tagged;
-  return {k:"srch", t:"Вебинары преподавателей: «"+l.name+"»", u:YT("ЕГЭ "+l.s.name+" "+l.name+" вебинар"), n:"Подборка записей вебинаров по теме урока", l:[l.id], s:l.s.id};
+  return {k:"srch", t:"Видео по теме «"+l.name+"»", u:YT("ЕГЭ "+l.s.name+" "+l.name+" вебинар"), n:"Поиск на YouTube по теме урока", l:[l.id], s:l.s.id};
+}
+/* Честная подпись на обложке урока: кто ведёт / плейлист / просто поиск */
+function whoLabel(main, sid){
+  if (main.k==="srch") return "Подборка видео на YouTube";
+  if (main.k==="pl") return "Плейлист по теме";
+  const t = (window.TEACHER||{})[sid];
+  return t ? "Урок ведёт "+esc(t) : "Урок ведёт преподаватель";
 }
 const PERSON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';
 
 /* ---------- routing ---------- */
 function route(){
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = "";
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch(e){ return {v:"home"}; }
   if (h.startsWith("c-") && byId[h.slice(2)]) return {v:"course", s:byId[h.slice(2)]};
   if (h.startsWith("l-")){ const [ ,sid,id] = h.split("-"); const l = findLesson(sid,id); if (l) return {v:"lesson", l}; }
   if (["courses","hw","train","formulas","webinars"].includes(h)) return {v:h};
@@ -402,12 +446,14 @@ function navHTML(cur, tab){
 /* ---------- views ---------- */
 function courseCard(s){
   const k = stats(s), nl = nextLesson(s);
-  return `<a class="course" href="#c-${s.id}"><button class="starb ${st.star[s.id]?"on":""}" data-star="${s.id}" aria-label="Мой предмет: ${esc(s.name)}" aria-pressed="${!!st.star[s.id]}">★</button>
-    <h3>${esc(s.name)}</h3><div class="meta">${k.L} уроков · ${k.H} заданий</div>
-    <div class="cells">${s.topics.map(t=>`<i class="cell ${st.studied[tk(s,t[0])]?"on":""} ${s.hw.some(h=>h.t===t[0]&&st.solved[tk(s,h.id)])?"hw":""}"></i>`).join("")}</div>
-    <div class="bar"><i style="width:${pct(k.l,k.L)}%"></i></div>
-    <div class="meta">Пройдено ${pct(k.l,k.L)}% · дальше: ${esc(nl.name)}</div></a>`;
+  return `<div class="course"><a class="clink" href="#c-${s.id}">
+    <h3>${esc(s.name)}</h3><div class="meta">${k.L} ${plural(k.L,"урок","урока","уроков")} · ${k.H} ${plural(k.H,"задание","задания","заданий")}</div>
+    <div class="cells" aria-hidden="true">${s.topics.map(t=>`<i class="cell ${st.studied[tk(s,t[0])]?"on":""} ${s.hw.some(h=>h.t===t[0]&&st.solved[tk(s,h.id)])?"hw":""}"></i>`).join("")}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${pct(k.l,k.L)}%"></i></div>
+    <div class="meta">Пройдено ${pct(k.l,k.L)}% · дальше: ${esc(nl.name)}</div></a><button class="starb ${st.star[s.id]?"on":""}" data-star="${s.id}" aria-label="Мой предмет: ${esc(s.name)}" aria-pressed="${!!st.star[s.id]}">★</button></div>`;
 }
+/* «из 131 урока», «из 5 уроков» */
+const ofN = (n,one,many) => (n%10===1 && n%100!==11) ? one : many;
 function home(){
   const tot = S.reduce((a,s)=>{const k=stats(s);a.l+=k.l;a.L+=k.L;a.h+=k.h;a.H+=k.H;return a},{l:0,L:0,h:0,H:0});
   const last = st.last && findLesson(st.last.s, st.last.t);
@@ -416,40 +462,46 @@ function home(){
   const today = (new Date().getDay()+6)%7;
   const week = DAYS.map((d,i)=>{
     const items = (st.plan["d"+i]||[]);
-    return `<div class="day ${i===today?"today":""}"><h4>${d}${i===today?" · сегодня":""}</h4>${items.map(k=>{ const [sid,id]=k.split("."); const l=findLesson(sid,id); if(!l) return ""; return `<div class="pl ${st.studied[k]?"done":""}"><a href="#l-${sid}-${id}">${esc(l.name)}<br><small style="color:var(--soft)">${esc(l.s.name)}</small></a><button data-unplan="${i}|${k}" aria-label="Убрать из плана">×</button></div>`; }).join("") || `<small style="color:var(--soft)">Свободно</small>`}</div>`;
+    return `<div class="day ${i===today?"today":""}"><h4>${d}${i===today?" · сегодня":""}</h4>${items.map(k=>{ const [sid,id]=k.split("."); const l=findLesson(sid,id); if(!l) return ""; return `<div class="pl ${st.studied[k]?"done":""}"><a href="#l-${sid}-${id}">${esc(l.name)}<br><small style="color:var(--soft)">${esc(l.s.name)}</small></a><button data-unplan="${i}|${k}" aria-label="Убрать из плана: ${esc(l.name)}">×</button></div>`; }).join("") || `<small style="color:var(--soft)">Свободно</small>`}</div>`;
   }).join("");
+  const planned = DAYS.some((_,i)=>(st.plan["d"+i]||[]).length);
+  const rest = S.filter(s=>!st.star[s.id]);
+  const nRec = S.reduce((a,x)=>a+websOf(x).length,0);
   return `<h1 class="h1">Привет! Готовимся к ЕГЭ</h1><p class="sub">Все курсы, уроки и задания открыты сразу. Занимайся в любом порядке, когда удобно, — без дедлайнов, жизней и штрафов.</p>
   <div class="hero">
     <div class="card"><div class="crumb">${last?"Продолжить":"Начни с первого урока"} · ${esc(cont.s.name)} · ${esc(cont.mod)}</div>
-      <a class="cover lcov" href="#l-${cont.s.id}-${cont.id}" aria-label="Открыть урок: ${esc(cont.name)}"><span class="kd">Урок ${cont.n}</span><span class="pb"></span><span class="cap"><span class="who">${PERSON} ${(window.TEACHER||{})[cont.s.id] ? "Урок ведёт "+esc(window.TEACHER[cont.s.id]) : "Урок ведёт преподаватель"}</span><b>${esc(cont.name)}</b></span></a>
+      <a class="cover lcov" href="#l-${cont.s.id}-${cont.id}" aria-label="Открыть урок: ${esc(cont.name)}"><span class="kd">Урок ${cont.n}</span><span class="pb"></span><span class="cap"><span class="who">${lessonVideo(cont).k==="v"?PERSON+" ":""}${whoLabel(lessonVideo(cont), cont.s.id)}</span><b>${esc(cont.name)}</b></span></a>
       <div class="acts"><a class="btn fill" href="#l-${cont.s.id}-${cont.id}">▶ Перейти к уроку</a><a class="btn" href="#c-${cont.s.id}">Весь курс</a></div></div>
     <div><div class="stats">
-      <div class="stat"><b>${tot.l}</b><span>из ${tot.L} уроков пройдено</span></div>
-      <div class="stat"><b>${tot.h}</b><span>из ${tot.H} заданий решено</span></div>
-      <div class="stat"><b>${Object.keys(st.seen).length}</b><span>видеоуроков просмотрено</span></div>
-      <div class="stat"><b>${st.my.filter(m=>!m.done).length}</b><span>моих заданий в работе</span></div></div>
-      <div class="paper" style="margin-top:12px"><b>Вебинары с преподавателями</b><p style="margin:6px 0 0;color:var(--soft)">${S.reduce((a,x)=>a+websOf(x).length,0)} записей по всем курсам, разложены по урокам.</p><div class="acts"><a class="btn fill" href="#webinars" data-ws="${cont.s.id}">Смотреть вебинары</a></div></div>
+      <div class="stat"><b>${tot.l}</b><span>из ${tot.L} ${ofN(tot.L,"урока","уроков")} пройдено</span></div>
+      <div class="stat"><b>${tot.h}</b><span>из ${tot.H} ${ofN(tot.H,"задания","заданий")} решено</span></div>
+      <div class="stat"><b>${Object.keys(st.seen).length}</b><span>${plural(Object.keys(st.seen).length,"видеоурок просмотрен","видеоурока просмотрено","видеоуроков просмотрено")}</span></div>
+      <div class="stat"><b>${st.my.filter(m=>!m.done).length}</b><span>${plural(st.my.filter(m=>!m.done).length,"моё задание","моих задания","моих заданий")} в работе</span></div></div>
+      <div class="paper" style="margin-top:12px"><b>Вебинары с преподавателями</b><p style="margin:6px 0 0;color:var(--soft)">${nRec} ${plural(nRec,"запись","записи","записей")} по всем курсам, разложены по урокам.</p><div class="acts"><a class="btn fill" href="#webinars" data-ws="${cont.s.id}">Смотреть вебинары</a></div></div>
       <div class="paper" style="margin-top:12px"><b>Тренировка без таймера</b><p style="margin:6px 0 0;color:var(--soft)">Подборка случайных заданий по любому предмету. Ошибся — пробуй снова.</p><div class="acts"><a class="btn hi" href="#train">Начать тренировку</a></div></div></div>
   </div>
-  <h2 class="sec">План на неделю</h2><p class="sub" style="margin-top:-6px">Добавляй уроки в любой день кнопкой «В план» на странице урока. Это просто подсказка себе, а не дедлайн.</p>
+  <div class="wkh"><h2 class="sec">План на неделю</h2>${planned?`<button class="btn ghost" data-clearweek="1">Очистить неделю</button>`:""}</div><p class="sub" style="margin-top:-6px">Добавляй уроки в любой день кнопкой «В план» на странице урока. Это просто подсказка себе, а не дедлайн.</p>
   <div class="week">${week}</div>
-  <h2 class="sec">${mine.length?"Мои курсы":"Курсы"}</h2>${mine.length?"":`<p class="sub" style="margin-top:-6px">Нажми ★ на своих предметах — они останутся здесь.</p>`}
-  <div class="courses">${(mine.length?mine:S).map(courseCard).join("")}</div>`;
+  ${mine.length ? `<h2 class="sec">Мои курсы</h2><div class="courses">${mine.map(courseCard).join("")}</div>${rest.length?`<h2 class="sec">Остальные курсы</h2><div class="courses">${rest.map(courseCard).join("")}</div>`:""}`
+    : `<h2 class="sec">Курсы</h2><p class="sub" style="margin-top:-6px">Нажми ★ на своих предметах — они встанут первыми.</p><div class="courses">${S.map(courseCard).join("")}</div>`}
+  <h2 class="sec">Резервная копия прогресса</h2>
+  <div class="paper"><p style="margin:0;color:var(--soft)">Прогресс хранится только в этом браузере. Safari может стереть его, если долго не заходить и не установить приложение на экран «Домой». Сохрани копию в файл — потом её можно загрузить на любом устройстве.</p>
+    <div class="acts"><button class="btn fill" data-export="1">Сохранить прогресс в файл</button><label class="btn">Загрузить из файла<input type="file" id="impFile" accept=".json,application/json" hidden></label></div></div>`;
 }
 function courses(){
   const list = S.slice().sort((a,b)=>(st.star[b.id]?1:0)-(st.star[a.id]?1:0));
-  return `<h1 class="h1">Курсы</h1><p class="sub">${S.length} предметов, ${allLessons.length} уроков. В каждом уроке — видео с преподавателем, конспект и домашка.</p><div class="courses">${list.map(courseCard).join("")}</div>`;
+  return `<h1 class="h1">Курсы</h1><p class="sub">${S.length} ${plural(S.length,"предмет","предмета","предметов")}, ${allLessons.length} ${plural(allLessons.length,"урок","урока","уроков")}. В уроках — видео, конспект и домашка.</p><div class="courses">${list.map(courseCard).join("")}</div>`;
 }
 function course(s){
   const k = stats(s), nl = nextLesson(s);
   const mods = []; for (const l of lessonsOf(s)){ let m = mods.find(x=>x.name===l.mod); if (!m) mods.push(m={name:l.mod, ls:[]}); m.ls.push(l); }
   const exl = (s.extra||[]).map(([n,u])=>`<a class="lk" href="${u}" target="_blank" rel="noopener"><b>${esc(n)} ↗</b><small>${esc(u.replace("https://",""))}</small></a>`).join("");
   return `<div class="chead grid-bg"><div><div style="color:#cfd6ff;font-size:14px;margin-bottom:6px"><a href="#courses" style="color:#cfd6ff">Курсы</a> / ${esc(s.name)}</div><h1 class="h1">${esc(s.name)}</h1><p>${esc(s.exam)}</p>
-      <div class="acts"><a class="btn hi" href="#l-${s.id}-${nl.id}">▶ ${k.l?"Продолжить":"Начать курс"}</a><button class="btn" style="background:transparent;color:#fff;border-color:#ffffff80" data-star="${s.id}">${st.star[s.id]?"★ Мой предмет":"☆ Сделать моим"}</button></div></div>
+      <div class="acts"><a class="btn hi" href="#l-${s.id}-${nl.id}">▶ ${k.l?"Продолжить":"Начать курс"}</a><button class="btn" style="background:transparent;color:#fff;border-color:#ffffff80" data-star="${s.id}" aria-pressed="${!!st.star[s.id]}">${st.star[s.id]?"★ Мой предмет":"☆ Сделать моим"}</button></div></div>
     <div><small>Уроки: ${k.l} из ${k.L}</small><div class="bar" style="margin:4px 0 10px"><i style="width:${pct(k.l,k.L)}%"></i></div><small>Задания: ${k.h} из ${k.H}</small><div class="bar" style="margin-top:4px"><i class="y" style="width:${pct(k.h,k.H)}%"></i></div></div></div>
   <div class="two"><section>${mods.map((m,mi)=>`<div class="mod"><h3>Модуль ${mi+1}. ${esc(m.name)}<span>${m.ls.filter(l=>st.studied[tk(s,l.id)]).length}/${m.ls.length}</span></h3>
     ${m.ls.map(l=>{ const n=s.hw.filter(h=>h.t===l.id).length, d=s.hw.filter(h=>h.t===l.id&&st.solved[tk(s,h.id)]).length;
-      return `<a class="les" href="#l-${s.id}-${l.id}"><span class="num ${st.studied[tk(s,l.id)]?"on":""}">${l.n}</span><span>${esc(l.name)}<br><small>${st.seen[tk(s,l.id)]?"✓ видео просмотрено":"видео с преподавателем · конспект"}</small></span><small>${n?`ДЗ ${d}/${n}`:""}</small></a>`; }).join("")}</div>`).join("")}</section>
+      return `<a class="les" href="#l-${s.id}-${l.id}"><span class="num ${st.studied[tk(s,l.id)]?"on":""}">${l.n}</span><span>${esc(l.name)}<br><small>${st.seen[tk(s,l.id)]?"✓ видео просмотрено":({v:"видео с преподавателем",pl:"плейлист",srch:"подборка видео"}[lessonVideo(l).k]||"видео")+" · конспект"}</small></span><small>${n?`ДЗ ${d}/${n}`:""}</small></a>`; }).join("")}</div>`).join("")}</section>
   <aside><div class="card" style="margin-bottom:14px"><h3 style="font-size:18px;margin-bottom:10px">Вебинары курса</h3>${websOf(s).filter(w=>!w.l.length).slice(0,2).map(w=>webCard(w,{noTags:true})).join("")}<div class="acts"><a class="btn fill" href="#webinars" data-ws="${s.id}">Все вебинары (${websOf(s).length})</a></div></div>
     <div class="paper"><h3 style="font-size:18px;margin-bottom:8px">Как готовиться</h3><ul class="tips">${s.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
     <h3 style="font-size:17px;margin:20px 0 10px">Официальные материалы</h3><div class="links">
@@ -461,7 +513,7 @@ function taskCard(s, h, opts={}){
   const key = tk(s,h.id), ok = st.solved[key], fb = ui.fb[key];
   return `<article class="task ${ok?"ok":""}" id="t-${s.id}-${h.id}">
     <div class="tt">${opts.subj?`<span>${esc(s.name)}</span>`:""}<a href="#l-${s.id}-${h.t}">${esc(tname(s,h.t))}</a>${ok?`<span class="badge">${h.self?"сделано":"решено"}</span>`:""}</div>
-    <p class="q">${esc(h.q)}</p>
+    <p class="q">${esc(h.q)}${askNum(s,h)?" Ответ запишите числом.":""}</p>
     ${h.self ? `<div class="ansf"><button class="btn fill" data-self="${key}">${ok?"Снять отметку":"Отметить сделанным"}</button><button class="btn" data-sol="${key}">${ui.sol[key]?"Скрыть образец":"Образец ответа"}</button></div>`
     : `<form class="ansf" data-chk="${key}"><input name="a" value="${esc(st.ans[key]||"")}" placeholder="Ответ" aria-label="Ответ" autocomplete="off"><button class="btn fill">Проверить</button><button type="button" class="btn" data-sol="${key}">${ui.sol[key]?"Скрыть решение":"Решение"}</button>${ok||st.ans[key]?`<button type="button" class="btn ghost" data-reset="${key}">Сбросить</button>`:""}${opts.next||""}</form>`}
     ${fb?`<div class="fb ${fb==="good"?"good":"bad"}">${fb==="good"?"Верно!":"Пока не сходится. Попробуй ещё раз или открой решение — ограничений нет."}</div>`:""}
@@ -473,7 +525,7 @@ function lesson(l){
   st.last = {s:s.id, t:l.id};
   const ls = lessonsOf(s), idx = ls.findIndex(x=>x.id===l.id), prev = ls[idx-1], next = ls[idx+1];
   const hw = s.hw.filter(h=>h.t===l.id);
-  const main = lessonVideo(l), more = websForLesson(l).filter(w=>w.u!==main.u), seen = st.seen[key] || st.wseen[main.u];
+  const main = lessonVideo(l), more = websForLesson(l).filter(w=>w.u!==main.u), seen = !!(st.seen[key] || st.wseen[main.u]);
   const tabs = [["notes","Конспект"],["hw",`Домашка${hw.length?` (${hw.filter(h=>st.solved[tk(s,h.id)]).length}/${hw.length})`:""}`],["more",`Ещё видео (${more.length})`],["memo","Мои заметки"]];
   let body = "";
   if (ui.ltab==="notes") body = `<div class="paper notes"><ol>${l.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><div class="acts"><button class="btn" data-copy="${key}">Скопировать конспект</button></div></div>`;
@@ -486,25 +538,32 @@ function lesson(l){
     <div class="crumb"><a href="#courses">Курсы</a> / <a href="#c-${s.id}">${esc(s.name)}</a> / Модуль «${esc(l.mod)}»</div>
     <h1 class="h1" style="margin-bottom:14px">Урок ${l.n}. ${esc(l.name)}</h1>
     <div class="lv">
-      <a class="cover ${main.k}" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}" data-lvid="${key}" aria-label="Смотреть урок: ${esc(main.t)}"><span class="kd">${{pl:"Плейлист",srch:"Подборка вебинаров на YouTube"}[main.k]||"Видеоурок"}</span>${seen?`<span class="ok">✓ просмотрено</span>`:""}<span class="pb"></span><span class="cap"><span class="who">${PERSON} ${(window.TEACHER||{})[s.id] ? "Урок ведёт "+esc(window.TEACHER[s.id]) : "Урок ведёт преподаватель"}</span><b>${esc(main.t)}</b></span></a>
-      <div class="lvbar"><a class="btn hi" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}" data-lvid="${key}">▶ Смотреть урок</a><button class="btn lvb" data-lvseen="${key}|${esc(main.u)}">${seen?"✓ Просмотрено":"Я посмотрел"}</button><span>${canEmbed(main.u)?"Видео откроется прямо здесь, можно свернуть его в угол и читать конспект. Не показывается — включи VPN.":esc(host(main.u))+" · откроется в браузере. Не грузится — включи VPN."}</span></div>
+      <a class="cover ${main.k}" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}" data-lvid="${key}" aria-label="Смотреть урок: ${esc(main.t)}"><span class="kd">${{pl:"Плейлист",srch:"Поиск на YouTube"}[main.k]||"Видеоурок"}</span>${seen?`<span class="ok">✓ просмотрено</span>`:""}<span class="pb"></span><span class="cap"><span class="who">${main.k==="v"?PERSON+" ":""}${whoLabel(main, s.id)}</span><b>${esc(main.t)}</b></span></a>
+      <div class="lvbar"><a class="btn hi" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}">▶ Смотреть урок</a><button class="btn lvb" data-lvseen="${key}|${esc(main.u)}" aria-pressed="${seen}">${seen?"✓ Просмотрено":"Я посмотрел"}</button><span>${canEmbed(main.u)?"Видео откроется прямо здесь, можно свернуть его в угол и читать конспект. Не показывается — открой на YouTube кнопкой ↗ (может понадобиться VPN).":esc(host(main.u))+" · откроется в новой вкладке. Не грузится — может понадобиться VPN."}</span></div>
     </div>
     <div class="acts">
       <button class="btn ${st.studied[key]?"fill":""}" data-study="${key}">${st.studied[key]?"✓ Урок пройден":"Отметить пройденным"}</button>
       <select class="btn ghost" id="planDay" aria-label="День для плана" style="padding-right:8px">${DAYS.map((d,i)=>`<option value="${i}" ${i===(new Date().getDay()+6)%7?"selected":""}>${d}</option>`).join("")}</select>
       <button class="btn ghost" data-plan="${key}">В план${inPlan.length?` (${inPlan.map(i=>DAYS[i]).join(", ")})`:""}</button>
       ${next?`<a class="btn fill" href="#l-${s.id}-${next.id}">Следующий урок →</a>`:""}</div>
-    <div class="ltabs">${tabs.map(([v,n])=>`<button class="tab ${ui.ltab===v?"cur":""}" data-lt="${v}">${n}</button>`).join("")}</div>${body}
+    <div class="ltabs" role="tablist" aria-label="Материалы урока">${tabs.map(([v,n])=>`<button class="tab ${ui.ltab===v?"cur":""}" role="tab" id="lt-${v}" aria-selected="${ui.ltab===v}" aria-controls="ltp" data-lt="${v}">${n}</button>`).join("")}</div><div id="ltp" role="tabpanel" aria-labelledby="lt-${ui.ltab}">${body}</div>
   </section>
   <aside class="plist card"><h3 style="font-size:16px;margin-bottom:6px">${esc(s.name)}: уроки</h3><small style="color:var(--soft)">Пройдено ${stats(s).l} из ${stats(s).L}</small><div class="bar" style="margin:4px 0 10px"><i style="width:${pct(stats(s).l,stats(s).L)}%"></i></div>${ls.map(x=>`<a class="${x.id===l.id?"cur":""}" href="#l-${s.id}-${x.id}"><span class="num ${st.studied[tk(s,x.id)]?"on":""}">${x.n}</span><span>${esc(x.name)}</span></a>`).join("")}
     ${prev?`<div class="acts"><a class="btn ghost" href="#l-${s.id}-${prev.id}">← Предыдущий</a></div>`:""}</aside></div>`;
 }
 /* ---------- in-app video player ---------- */
-const EMBED = !(window.claude && window.claude.use);
+/* «90», «90s», «1m30s», «1h2m3s» → секунды */
+function parseT(v){
+  if (!v) return 0;
+  if (/^\d+s?$/.test(v)) return parseInt(v,10);
+  const m = String(v).match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+  return m ? (+(m[1]||0))*3600 + (+(m[2]||0))*60 + (+(m[3]||0)) : 0;
+}
 function embedOf(u){
   try {
     const x = new URL(u), h = x.hostname.replace(/^(www|m)\./,""), q = x.searchParams;
-    const yt = id => "https://www.youtube-nocookie.com/embed/"+id+"?rel=0&autoplay=1&playsinline=1"+(q.get("t")?"&start="+parseInt(q.get("t")):"");
+    const start = parseT(q.get("t") || q.get("start"));
+    const yt = id => "https://www.youtube-nocookie.com/embed/"+id+"?rel=0&autoplay=1&playsinline=1"+(start?"&start="+start:"");
     if (h==="youtube.com"){
       if (x.pathname==="/watch" && q.get("v")) return yt(q.get("v"));
       if (x.pathname==="/playlist" && q.get("list")) return "https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(q.get("list"))+"&rel=0&autoplay=1&playsinline=1";
@@ -516,10 +575,27 @@ function embedOf(u){
   } catch(e){}
   return null;
 }
-const canEmbed = u => EMBED && !!embedOf(u);
-function setPlayer(m){ const p=$("vp"); p.className="vp "+m; $("vpbg").hidden = m!=="big"; $("vpMin").textContent = m==="big"?"Свернуть":"Развернуть"; }
-function openPlayer(u, t){ $("vpF").src = embedOf(u); $("vpT").textContent = t || "Видео"; $("vpExt").href = u; $("vp").hidden = false; setPlayer("big"); }
-function closePlayer(){ $("vpF").src = "about:blank"; $("vp").hidden = true; $("vpbg").hidden = true; }
+const canEmbed = u => !NOEMBED.has(u) && !!embedOf(u);
+function setPlayer(m){ const p=$("vp"); p.className="vp "+m; $("vpbg").hidden = m!=="big"; $("vpMin").textContent = m==="big"?"Свернуть":"Развернуть"; if (m==="big") p.setAttribute("aria-modal","true"); else p.removeAttribute("aria-modal"); }
+let vpOpener = null;
+function openPlayer(u, t, opener){
+  vpOpener = opener ? focusKey(opener) : null;
+  $("vpF").src = embedOf(u); $("vpT").textContent = t || "Видео"; $("vpExt").href = u; $("vp").hidden = false; setPlayer("big");
+  $("vpX").focus();
+}
+function closePlayer(){
+  $("vpF").src = "about:blank"; $("vp").hidden = true; $("vpbg").hidden = true;
+  const back = vpOpener && document.querySelector(vpOpener); vpOpener = null;
+  if (back) back.focus({preventScroll:true});
+}
+/* Селектор, по которому элемент можно найти после перерисовки */
+function focusKey(el){
+  if (!el || el===document.body || !el.closest || !el.closest("#app,#q")) return null;
+  if (el.id) return "#"+CSS.escape(el.id);
+  const base = el.tagName.toLowerCase() + (el.classList[0] ? "."+CSS.escape(el.classList[0]) : "");
+  for (const a of el.attributes) if (a.name.startsWith("data-") && a.name!=="data-wt") return `${base}[${a.name}="${CSS.escape(a.value)}"]`;
+  return null;
+}
 const KIND = {pl:"Плейлист", v:"Вебинар", ch:"Канал", my:"Моя ссылка"};
 function webCard(w, opts={}){
   const s = byId[w.s], seen = st.wseen[w.u];
@@ -527,16 +603,16 @@ function webCard(w, opts={}){
   return `<article class="web ${seen?"seen":""}">
     <a class="cover ${w.k}" href="${esc(w.u)}" target="_blank" rel="noopener" data-wopen="${esc(w.u)}" data-wt="${esc(w.t)}" aria-label="Смотреть: ${esc(w.t)}"><span class="kd">${KIND[w.k]||"Видео"}</span>${seen?`<span class="ok">✓ смотрел</span>`:""}<span class="pb"></span><span class="hs">${esc(host(w.u))}</span></a>
     <div class="wb">${opts.subj?`<small style="color:var(--soft)">${esc(s.name)}</small>`:""}<h4>${esc(w.t)}</h4><p>${esc(w.n)}</p>${tags?`<div class="tags">${tags}</div>`:""}
-      <div class="wa"><a class="btn fill" href="${esc(w.u)}" target="_blank" rel="noopener" data-wopen="${esc(w.u)}" data-wt="${esc(w.t)}">${canEmbed(w.u)?"▶ Смотреть":"Смотреть ↗"}</a><button class="btn ghost" data-wseen="${esc(w.u)}">${seen?"Не смотрел":"✓ Смотрел"}</button>${w.mine?`<button class="btn ghost" style="flex:none" data-wdel="${w.mine}" aria-label="Удалить ссылку">×</button>`:""}</div></div></article>`;
+      <div class="wa"><a class="btn fill" href="${esc(w.u)}" target="_blank" rel="noopener" data-wopen="${esc(w.u)}" data-wt="${esc(w.t)}">${canEmbed(w.u)?"▶ Смотреть":"Смотреть ↗"}</a><button class="btn ghost" data-wseen="${esc(w.u)}" aria-pressed="${!!seen}">${seen?"Не смотрел":"✓ Смотрел"}</button>${w.mine?`<button class="btn ghost" style="flex:none" data-wdel="${w.mine}" aria-label="Удалить ссылку">×</button>`:""}</div></div></article>`;
 }
-const vpnNote = EMBED ? `<div class="vpn"><span><b>Как смотреть.</b> Вебинары ведут живые преподаватели. Видео с YouTube, Rutube и VK Видео открываются прямо в приложении — плеер можно свернуть в угол. Если YouTube не показывается, включи VPN. Каналы и поиск открываются на сайте.</span></div>` : `<div class="vpn"><span><b>Как смотреть.</b> Вебинары ведут живые преподаватели. Видео открывается в приложении YouTube или в браузере — если YouTube не грузится, включи VPN и нажми «Смотреть» ещё раз. Ссылки с VK Видео, Rutube и любых других сайтов можно добавить сюда же — они откроются в своём приложении.</span></div>`;
+const vpnNote = `<div class="vpn"><span><b>Как смотреть.</b> Вебинары ведут живые преподаватели. Видео с YouTube, Rutube и VK Видео открываются прямо в приложении — плеер можно свернуть в угол. Не показывается — открой на YouTube кнопкой ↗ (может понадобиться VPN). Каналы и поиск открываются на сайте.</span></div>`;
 function webinars(){
   if (!ui.wS) ui.wS = (S.find(s=>st.star[s.id])||S[0]).id;
   const s = byId[ui.wS], list = websOf(s).filter(w=>ui.wF==="all" || !st.wseen[w.u]);
   const total = S.reduce((a,x)=>a+websOf(x).length,0), seen = S.reduce((a,x)=>a+websOf(x).filter(w=>st.wseen[w.u]).length,0);
-  return `<h1 class="h1">Вебинары</h1><p class="sub">${total} записей вебинаров и плейлистов от преподавателей, разложенных по курсам и урокам. Просмотрено: ${seen}.</p>${vpnNote}
-  <div class="chips">${S.map(x=>`<button class="chip ${ui.wS===x.id?"cur":""}" data-ws="${x.id}">${esc(x.name)} · ${websOf(x).length}</button>`).join("")}</div>
-  <div class="flt"><div class="seg">${[["all","Все"],["new","Не просмотренные"]].map(([v,n])=>`<button class="${ui.wF===v?"cur":""}" data-wf="${v}">${n}</button>`).join("")}</div>
+  return `<h1 class="h1">Вебинары</h1><p class="sub">${total} ${plural(total,"запись","записи","записей")} вебинаров и каналов преподавателей, разложенных по курсам и урокам. Просмотрено: ${seen}.</p>${vpnNote}
+  <div class="chips">${S.map(x=>`<button class="chip ${ui.wS===x.id?"cur":""}" aria-pressed="${ui.wS===x.id}" data-ws="${x.id}">${esc(x.name)} · ${websOf(x).length}</button>`).join("")}</div>
+  <div class="flt"><div class="seg">${[["all","Все"],["new","Не просмотренные"]].map(([v,n])=>`<button class="${ui.wF===v?"cur":""}" aria-pressed="${ui.wF===v}" data-wf="${v}">${n}</button>`).join("")}</div>
     <a class="btn ghost" href="${YT("вебинар ЕГЭ "+s.name+" 2027")}" target="_blank" rel="noopener">Найти ещё на YouTube ↗</a><a class="btn ghost" href="${RT("ЕГЭ "+s.name+" вебинар")}" target="_blank" rel="noopener">Искать на Rutube ↗</a></div>
   <div class="webs">${list.map(w=>webCard(w)).join("") || `<p class="empty">Все вебинары этого курса просмотрены.</p>`}</div>
   <h2 class="sec">Добавить свой вебинар</h2>
@@ -555,8 +631,8 @@ function homework(){
   const items = subs.flatMap(s=>s.hw.filter(h=>(!ui.hwT||h.t===ui.hwT) && (ui.hwF==="all" || (ui.hwF==="open")===!st.solved[tk(s,h.id)])).map(h=>[s,h]));
   const s0 = ui.hwS && byId[ui.hwS];
   return `<h1 class="h1">Домашка</h1><p class="sub">Все задания открыты. Решай в любом порядке и в любое время, перерешивай сколько хочешь.</p>
-  <div class="chips"><button class="chip ${ui.hwS?"":"cur"}" data-hws="">Все предметы</button>${S.map(s=>`<button class="chip ${ui.hwS===s.id?"cur":""}" data-hws="${s.id}">${esc(s.name)}</button>`).join("")}</div>
-  <div class="two"><section><div class="flt"><div class="seg">${[["all","Все"],["open","Не решённые"],["done","Решённые"]].map(([v,n])=>`<button class="${ui.hwF===v?"cur":""}" data-hf="${v}">${n}</button>`).join("")}</div>
+  <div class="chips"><button class="chip ${ui.hwS?"":"cur"}" aria-pressed="${!ui.hwS}" data-hws="">Все предметы</button>${S.map(s=>`<button class="chip ${ui.hwS===s.id?"cur":""}" aria-pressed="${ui.hwS===s.id}" data-hws="${s.id}">${esc(s.name)}</button>`).join("")}</div>
+  <div class="two"><section><div class="flt"><div class="seg">${[["all","Все"],["open","Не решённые"],["done","Решённые"]].map(([v,n])=>`<button class="${ui.hwF===v?"cur":""}" aria-pressed="${ui.hwF===v}" data-hf="${v}">${n}</button>`).join("")}</div>
     ${s0?`<select id="hwt" aria-label="Урок"><option value="">Все уроки</option>${s0.topics.filter(t=>s0.hw.some(h=>h.t===t[0])).map(t=>`<option value="${t[0]}" ${ui.hwT===t[0]?"selected":""}>${esc(t[1])}</option>`).join("")}</select>`:""}</div>
     <div class="tasks">${items.map(([s,h])=>taskCard(s,h,{subj:!ui.hwS})).join("") || `<p class="empty">Здесь пусто — смени фильтр.</p>`}</div></section>
   <aside class="paper"><h3 style="font-size:18px;margin-bottom:10px">Мои задания</h3>${myBlock()}</aside></div>`;
@@ -565,8 +641,8 @@ function train(){
   const tr = ui.tr;
   if (!tr){
     return `<h1 class="h1">Тренировка</h1><p class="sub">Случайные задания одно за другим. Без таймера, без жизней: можно пропускать, смотреть решение и возвращаться к любому.</p>
-    <div class="paper" style="max-width:760px"><b>Предмет</b><div class="chips" style="margin-top:8px"><button class="chip ${ui.trS?"":"cur"}" data-trs="">Все</button>${S.map(s=>`<button class="chip ${ui.trS===s.id?"cur":""}" data-trs="${s.id}">${esc(s.name)}</button>`).join("")}</div>
-    <b>Сколько заданий</b><div class="seg" style="margin:8px 0 16px;display:flex;width:max-content">${[5,10,20].map(n=>`<button class="${ui.trN===n?"cur":""}" data-trn="${n}">${n}</button>`).join("")}</div>
+    <div class="paper" style="max-width:760px"><b>Предмет</b><div class="chips" style="margin-top:8px"><button class="chip ${ui.trS?"":"cur"}" aria-pressed="${!ui.trS}" data-trs="">Все</button>${S.map(s=>`<button class="chip ${ui.trS===s.id?"cur":""}" aria-pressed="${ui.trS===s.id}" data-trs="${s.id}">${esc(s.name)}</button>`).join("")}</div>
+    <b>Сколько заданий</b><div class="seg" style="margin:8px 0 16px;display:flex;width:max-content">${[5,10,20].map(n=>`<button class="${ui.trN===n?"cur":""}" aria-pressed="${ui.trN===n}" data-trn="${n}">${n}</button>`).join("")}</div>
     <div><button class="btn hi" data-trgo="1">Начать</button></div></div>`;
   }
   if (tr.i >= tr.list.length){
@@ -581,6 +657,12 @@ function train(){
     <div class="acts"><button class="btn ghost" data-trend="1">Закончить тренировку</button></div>`;
 }
 function formulas(){
+  return `<h1 class="h1">Формулы и правила</h1><p class="sub">Шпаргалки по всем предметам: формулы, даты, правила и исключения.</p>
+  <div class="chips"><button class="chip ${ui.fS?"":"cur"}" aria-pressed="${!ui.fS}" data-fs="">Все предметы</button>${S.map(s=>`<button class="chip ${ui.fS===s.id?"cur":""}" aria-pressed="${ui.fS===s.id}" data-fs="${s.id}">${esc(s.name)}</button>`).join("")}</div>
+  <div class="flt"><input id="fq" type="search" placeholder="Найти формулу или правило" value="${esc(ui.fq)}" aria-label="Фильтр формул" aria-controls="ftab"><button class="btn" data-copyf="1">Скопировать</button></div>
+  <div id="ftab" aria-live="polite">${formulasTable()}</div>`;
+}
+function formulasTable(){
   const q = norm(ui.fq), subs = ui.fS ? [byId[ui.fS]] : S;
   let out = "";
   for (const s of subs){
@@ -588,10 +670,7 @@ function formulas(){
     if (!ui.fS) out += `<tr><td class="fg" colspan="2" style="color:var(--ink)">${esc(s.name)}</td></tr>`;
     let g = ""; for (const f of rows){ if (f[0]!==g){ g=f[0]; out += `<tr><td class="fg" colspan="2">${esc(g)}</td></tr>`; } out += `<tr><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`; }
   }
-  return `<h1 class="h1">Формулы и правила</h1><p class="sub">Шпаргалки по всем предметам: формулы, даты, правила и исключения.</p>
-  <div class="chips"><button class="chip ${ui.fS?"":"cur"}" data-fs="">Все предметы</button>${S.map(s=>`<button class="chip ${ui.fS===s.id?"cur":""}" data-fs="${s.id}">${esc(s.name)}</button>`).join("")}</div>
-  <div class="flt"><input id="fq" type="search" placeholder="Найти формулу или правило" value="${esc(ui.fq)}" aria-label="Фильтр"><button class="btn" data-copyf="1">Скопировать</button></div>
-  ${out?`<table class="ftab">${out}</table>`:`<p class="empty">Ничего не нашлось.</p>`}`;
+  return out ? `<table class="ftab">${out}</table>` : `<p class="empty">Ничего не нашлось.</p>`;
 }
 
 function render(){
@@ -600,10 +679,16 @@ function render(){
   $("tabBar").innerHTML = navHTML(r.v, true);
   const views = {home, courses, hw:homework, train, formulas, webinars};
   $("app").innerHTML = r.v==="course" ? course(r.s) : r.v==="lesson" ? lesson(r.l) : views[r.v]();
-  $("app").insertAdjacentHTML("beforeend", `<p class="foot">Число заданий и время экзамена — по последним демоверсиям ФИПИ, перед экзаменом сверься с fipi.ru. Видеоуроки ведут преподаватели, записи принадлежат их авторам и открываются на YouTube или там, откуда ты добавил ссылку. Конспекты, домашка и формулы работают прямо в приложении. Версия 2026.12.11-4.</p>`);
+  $("app").insertAdjacentHTML("beforeend", `<p class="foot">Число заданий и время экзамена — по последним демоверсиям ФИПИ, перед экзаменом сверься с fipi.ru. Видеоуроки ведут репетиторы, записи принадлежат их авторам и воспроизводятся прямо в приложении с YouTube. Конспекты, домашка и формулы работают и без интернета. Версия ${APP_VERSION}.</p>`);
   save();
 }
-function rerenderKeep(sel){ const y = window.scrollY; render(); window.scrollTo(0,y); if (sel){ const el = document.querySelector(sel); el && el.focus({preventScroll:true}); } }
+/* Перерисовка с сохранением прокрутки и фокуса */
+function rerenderKeep(sel){
+  const key = sel || focusKey(document.activeElement);
+  const y = window.scrollY; render(); window.scrollTo(0,y);
+  if (key){ const el = document.querySelector(key); el && el.focus({preventScroll:true}); }
+}
+function safeRender(){ try { render(); } catch(e){ console.error(e); $("app").innerHTML = `<p class="empty">Что-то пошло не так. <a href="#">На главную</a></p>`; } }
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
@@ -611,17 +696,20 @@ document.addEventListener("click", e => {
   if (vp){ if (vp.dataset.vp==="min") setPlayer($("vp").classList.contains("big")?"mini":"big"); if (vp.dataset.vp==="close") closePlayer(); return; }
   const w = e.target.closest("[data-wopen],[data-wseen],[data-wdel],[data-ws],[data-wf],[data-lvseen]");
   if (w){ const d = w.dataset;
-    if (d.lvseen){ const [k,u]=d.lvseen.split("|"); if (st.seen[k]){ delete st.seen[k]; delete st.wseen[u]; } else { st.seen[k]=1; st.wseen[u]=1; toast("Видео отмечено"); } rerenderKeep(); return; }
-    if (d.wopen){ if (canEmbed(d.wopen)){ e.preventDefault(); openPlayer(d.wopen, d.wt); } let ch=false; if (d.lvid && !st.seen[d.lvid]){ st.seen[d.lvid]=1; ch=true; } if (!st.wseen[d.wopen]){ st.wseen[d.wopen]=1; ch=true; } if (ch) setTimeout(()=>rerenderKeep(), 300); return; }
+    if (d.lvseen){ const i=d.lvseen.indexOf("|"), k=d.lvseen.slice(0,i), u=d.lvseen.slice(i+1);
+      if (st.seen[k] || st.wseen[u]){ delete st.seen[k]; delete st.wseen[u]; } else { st.seen[k]=1; st.wseen[u]=1; toast("Видео отмечено"); } rerenderKeep(); return; }
+    if (d.wopen){ if (canEmbed(d.wopen)){ e.preventDefault(); openPlayer(d.wopen, d.wt, w); } return; }
     if (d.wseen){ if (st.wseen[d.wseen]) delete st.wseen[d.wseen]; else st.wseen[d.wseen]=1; rerenderKeep(); return; }
     if (d.wdel){ st.wmine=st.wmine.filter(x=>x.id!==d.wdel); st.del[d.wdel]=1; rerenderKeep(); toast("Ссылка удалена"); return; }
     if (d.ws){ ui.wS=d.ws; if (location.hash!=="#webinars") return; rerenderKeep(); return; }
     if (d.wf){ ui.wF=d.wf; rerenderKeep(); return; }
   }
-  const el = e.target.closest("[data-star],[data-unplan],[data-study],[data-plan],[data-lt],[data-copy],[data-copyf],[data-sol],[data-reset],[data-self],[data-myt],[data-myd],[data-hws],[data-hf],[data-fs],[data-trs],[data-trn],[data-trgo],[data-trnext],[data-trend],[data-res]");
+  const el = e.target.closest("[data-export],[data-clearweek],[data-star],[data-unplan],[data-study],[data-plan],[data-lt],[data-copy],[data-copyf],[data-sol],[data-reset],[data-self],[data-myt],[data-myd],[data-hws],[data-hf],[data-fs],[data-trs],[data-trn],[data-trgo],[data-trnext],[data-trend],[data-res]");
   if (!el){ if (!e.target.closest(".search")) $("res").classList.remove("on"); return; }
   const d = el.dataset;
-  if (d.star){ e.preventDefault(); e.stopPropagation(); st.star[d.star]=!st.star[d.star]; rerenderKeep(); return; }
+  if (d.export){ exportProgress(); return; }
+  if (d.clearweek){ if (confirm("Убрать все уроки из плана на неделю?")){ st.plan={}; rerenderKeep(); toast("План очищен"); } return; }
+  if (d.star){ e.preventDefault(); st.star[d.star]=!st.star[d.star]; rerenderKeep(); return; }
   if (d.unplan){ const [i,k]=d.unplan.split("|"); st.plan["d"+i]=(st.plan["d"+i]||[]).filter(x=>x!==k); rerenderKeep(); return; }
   if (d.study){ if (st.studied[d.study]) delete st.studied[d.study]; else { st.studied[d.study]=1; toast("Урок отмечен"); } rerenderKeep(); return; }
   if (d.plan){ const i=$("planDay").value; const a=st.plan["d"+i]=st.plan["d"+i]||[]; if (!a.includes(d.plan)){ a.push(d.plan); toast("Добавлено в план: "+DAYS[i]); } else toast("Уже в плане"); rerenderKeep(); return; }
@@ -644,7 +732,7 @@ document.addEventListener("click", e => {
     ui.tr = {list:sh, i:0}; render(); window.scrollTo(0,0); return; }
   if (d.trnext){ ui.tr.i++; render(); window.scrollTo(0,0); const i=document.querySelector(".trq input"); i&&i.focus({preventScroll:true}); return; }
   if (d.trend){ ui.tr=null; render(); return; }
-  if (d.res){ $("res").classList.remove("on"); $("q").value=""; const [v,a,b]=d.res.split("|");
+  if (d.res){ $("res").classList.remove("on"); $("q").value=""; const hit = searchHits[+d.res]; if (!hit) return; const [v,a,b]=hit;
     if (v==="l") location.hash=`l-${a}-${b}`;
     if (v==="w"){ ui.wS=a; ui.wF="all"; if (location.hash==="#webinars") render(); else location.hash="webinars"; }
     if (v==="f"){ ui.fS=a; ui.fq=b; if (location.hash==="#formulas") render(); else location.hash="formulas"; }
@@ -654,16 +742,23 @@ document.addEventListener("click", e => {
 document.addEventListener("submit", e => {
   const f = e.target; e.preventDefault();
   if (f.dataset.chk){ const k=f.dataset.chk; const [sid,hid]=k.split("."); const task=byId[sid].hw.find(x=>x.id===hid);
-    st.ans[k]=f.a.value; const r=check(task,f.a.value); if (r===null) return; ui.fb[k]=r?"good":"bad"; if (r){ st.solved[k]=1; } rerenderKeep(r?null:`[data-chk="${k}"] input`); }
+    st.ans[k]=f.a.value; const r=check(task,f.a.value); if (r===null) return; ui.fb[k]=r?"good":"bad";
+    /* перерешал неверно — задание больше не считается решённым, чтобы не было «решено» + «не сходится» */
+    if (r) st.solved[k]=1; else delete st.solved[k];
+    rerenderKeep(`[data-chk="${k}"] input`); }
   if (f.hasAttribute("data-addweb")){ const u=f.u.value.trim(); if (!okUrl(u)){ toast("Нужна ссылка, начинающаяся с https://"); return; }
     st.wmine.unshift({id:"w"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), s:ui.wS, u, t:f.t.value.trim(), l:f.l.value, at:Date.now()}); rerenderKeep(); toast("Вебинар добавлен"); }
   if (f.hasAttribute("data-my")){ const txt=f.txt.value.trim(); if (!txt) return; st.my.unshift({id:"m"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), s:f.s.value, txt, done:false, at:Date.now()}); rerenderKeep(); toast("Добавлено"); }
 });
 document.addEventListener("change", e => {
   if (e.target.id==="hwt"){ ui.hwT=e.target.value; rerenderKeep(); }
+  if (e.target.id==="impFile" && e.target.files[0]) importProgress(e.target.files[0]);
 });
+/* Формулы: перерисовываем только таблицу, поле ввода не трогаем; во время набора с подсказками ждём compositionend */
+function updFormulas(v){ ui.fq = v; const t = $("ftab"); if (t) t.innerHTML = formulasTable(); }
+document.addEventListener("compositionend", e => { if (e.target.id==="fq") updFormulas(e.target.value); });
 document.addEventListener("input", e => {
-  if (e.target.id==="fq"){ ui.fq=e.target.value; const pos=e.target.selectionStart; rerenderKeep("#fq"); $("fq").setSelectionRange(pos,pos); }
+  if (e.target.id==="fq"){ if (e.isComposing) return; updFormulas(e.target.value); }
   if (e.target.id==="memo"){ st.notes[ui.lkey]=e.target.value; clearTimeout(save.h); save.h=setTimeout(save,600); }
   if (e.target.id==="q") search(e.target.value);
 });
@@ -672,27 +767,77 @@ document.addEventListener("keydown", e => {
   if (e.target.id==="q" && e.key==="Escape"){ e.target.value=""; $("res").classList.remove("on"); }
 });
 function copy(text){ try { navigator.clipboard.writeText(text).then(()=>toast("Скопировано"),()=>toast("Не удалось скопировать")); } catch(e){ toast("Не удалось скопировать"); } }
+/* Результаты поиска хранятся в массиве, в кнопке — только индекс (в формулах бывает «|») */
+let searchHits = [];
 function search(v){
   const box=$("res"), q=norm(v); if (q.length<2){ box.classList.remove("on"); return; }
   const out=[];
-  for (const l of allLessons) if (norm(l.name+" "+l.notes.join(" ")).includes(q)) out.push([`l|${l.s.id}|${l.id}`, l.name, l.s.name+" · урок"]);
-  for (const s of S) for (const w of websOf(s)) if (norm(w.t+" "+w.n).includes(q)) out.push([`w|${s.id}|`, w.t, s.name+" · вебинар"]);
-  for (const s of S){ for (const f of s.formulas) if (norm(f.join(" ")).includes(q)) out.push([`f|${s.id}|${f[1]}`, f[1], s.name+" · "+f[2]]);
-    for (const h of s.hw) if (norm(h.q).includes(q)) out.push([`h|${s.id}|${h.id}`, h.q, s.name+" · задание"]); }
-  box.innerHTML = out.length ? out.slice(0,30).map(([r,a,b])=>`<button data-res="${esc(r)}">${esc(a.length>90?a.slice(0,90)+"…":a)}<small>${esc(b)}</small></button>`).join("") : `<p class="empty" style="padding:12px 14px">Ничего не найдено</p>`;
+  for (const l of allLessons) if (norm(l.name+" "+l.notes.join(" ")).includes(q)) out.push([["l",l.s.id,l.id], l.name, l.s.name+" · урок"]);
+  for (const s of S) for (const w of websOf(s)) if (norm(w.t+" "+w.n).includes(q)) out.push([["w",s.id,""], w.t, s.name+" · вебинар"]);
+  for (const s of S){ for (const f of s.formulas) if (norm(f.join(" ")).includes(q)) out.push([["f",s.id,f[1]], f[1], s.name+" · "+f[2]]);
+    for (const h of s.hw) if (norm(h.q).includes(q)) out.push([["h",s.id,h.id], h.q, s.name+" · задание"]); }
+  searchHits = out.slice(0,30).map(x=>x[0]);
+  box.innerHTML = out.length ? out.slice(0,30).map(([,a,b],i)=>`<button data-res="${i}">${esc(a.length>90?a.slice(0,90)+"…":a)}<small>${esc(b)}</small></button>`).join("") : `<p class="empty" style="padding:12px 14px">Ничего не найдено</p>`;
   box.classList.add("on");
 }
-window.addEventListener("hashchange", () => { window.scrollTo(0,0); render(); });
-render();
+
+/* ---------- прогресс в файл ---------- */
+function exportProgress(){
+  save();
+  const blob = new Blob([JSON.stringify({app:"ege-prep", key:KEY, v:APP_VERSION, at:new Date().toISOString(), st}, null, 1)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "ege-progress-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+  toast("Файл с прогрессом сохранён");
+}
+function importProgress(file){
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const j = JSON.parse(r.result), data = j && j.st;
+      if (!data || typeof data!=="object" || !data.studied) throw 0;
+      if (!confirm("Заменить текущий прогресс прогрессом из файла?")) return;
+      st = Object.assign({studied:{}, solved:{}, ans:{}, star:{}, my:[], del:{}, last:null, notes:{}, plan:{}, seen:{}, wseen:{}, wmine:[], t:0}, data);
+      lastSaved = ""; save(); render(); toast("Прогресс загружен");
+    } catch(e){ toast("Это не файл прогресса"); }
+  };
+  r.readAsText(file);
+}
+
+/* ---------- навигация: прокрутка запоминается для каждого адреса ---------- */
+const scrollPos = {}; let curHash = location.hash, byClick = 0;
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest('a[href^="#"]')) byClick = Date.now(); }, true);
+window.addEventListener("scroll", () => { scrollPos[curHash] = window.scrollY; }, {passive:true});
+window.addEventListener("hashchange", () => {
+  const was = Date.now() - byClick < 1500; byClick = 0; curHash = location.hash;
+  safeRender();
+  window.scrollTo(0, was ? 0 : (scrollPos[curHash] || 0));
+});
+/* заметки урока — сохраняем и при уходе со страницы */
+const flush = () => { clearTimeout(save.h); save(); };
+window.addEventListener("pagehide", flush);
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+safeRender();
 
 /* ---------- install as an app (PWA) + one-button update ---------- */
-const APP_VERSION = "2026.12.11-4";
-async function latestVersion(){ const r = await fetch("version.json?t="+Date.now(), {cache:"no-store"}); return r.json(); }
+async function latestVersion(){ const r = await fetch("version.json?t="+Date.now(), {cache:"no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
+/* Обновление: сначала скачиваем и активируем новый service worker, потом перезагружаем.
+   Старый кэш удаляет сам новый SW при активации — до этого всё работает по-старому. */
 async function doUpdate(){
   toast("Обновляю…");
-  try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch(e){}
-  try { const ks = await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); } catch(e){}
-  location.reload();
+  const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration().catch(()=>null) : null;
+  if (!reg){ location.reload(); return; }
+  try {
+    await reg.update();
+    const sw = reg.installing || reg.waiting;
+    if (sw){
+      await new Promise((ok, fail) => {
+        const tm = setTimeout(() => fail(new Error("timeout")), 30000);
+        const chk = () => { if (sw.state==="activated"){ clearTimeout(tm); ok(); } else if (sw.state==="redundant"){ clearTimeout(tm); fail(new Error("redundant")); } };
+        sw.addEventListener("statechange", chk); chk();
+      });
+    }
+    location.reload();
+  } catch(e){ toast("Не удалось обновить — проверь интернет и попробуй ещё раз"); }
 }
 async function checkUpdate(manual){
   try {
@@ -707,58 +852,25 @@ async function checkUpdate(manual){
 }
 (() => {
   let ev = null;
-  const btn = $("pwaBtn"), side = $("instBtn"), dlg = $("instDlg");
+  const btn = $("pwaBtn"), dlg = $("instDlg");
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   $("updGo").onclick = doUpdate; $("updX").onclick = () => $("updBar").hidden = true;
-  $("updSide").onclick = () => checkUpdate(true);
-  if (standalone){ btn.textContent = "⟳ Обновить"; btn.onclick = () => checkUpdate(true); }
+  /* одна кнопка: в браузере — «Установить», в установленном приложении — «Обновить» */
+  const asUpdate = () => { btn.textContent = "⟳ Обновить"; btn.onclick = () => checkUpdate(true); };
+  if (standalone) asUpdate();
   else {
-    side.hidden = false; side.textContent = "Установить приложение";
-    const go = async () => {
+    btn.onclick = async () => {
       if (ev){ ev.prompt(); const r = await ev.userChoice.catch(()=>null); ev = null; if (r && r.outcome==="accepted") toast("Приложение устанавливается"); return; }
       if (dlg.showModal) dlg.showModal(); else toast("Открой меню браузера → «Установить приложение»");
     };
-    btn.onclick = go; side.onclick = go;
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; });
-    window.addEventListener("appinstalled", () => { btn.textContent = "⟳ Обновить"; btn.onclick = () => checkUpdate(true); side.hidden = true; toast("Приложение установлено"); });
+    window.addEventListener("appinstalled", () => { asUpdate(); toast("Приложение установлено"); });
   }
   $("instClose").onclick = () => dlg.close();
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(()=>{});
   setTimeout(() => checkUpdate(false), 1500);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(false); });
-})();
-/* ---------- platform: sync, desktop install ---------- */
-(async () => {
-  try {
-    if (!window.claude || !window.claude.use) return;
-    const [d,u] = await Promise.all([window.claude.use("db"), window.claude.use("user")]); if (!d||!u) return;
-    const id = await u.id(); if (!id) return;
-    const ref = d.doc("data/users/"+id+"/state"); const snap = await ref.get();
-    if (snap.exists && snap.data() && snap.data().s){
-      const r = JSON.parse(snap.data().s);
-      for (const f of ["studied","solved","star","del","seen","wseen"]) Object.assign(st[f], r[f]||{});
-      const wids = new Set(st.wmine.map(m=>m.id)); for (const m of (r.wmine||[])) if (!wids.has(m.id) && !st.del[m.id]) st.wmine.push(m);
-      for (const [k,v] of Object.entries(r.ans||{})) if (!(k in st.ans)) st.ans[k]=v;
-      for (const [k,v] of Object.entries(r.notes||{})) if (!st.notes[k]) st.notes[k]=v;
-      for (const [k,v] of Object.entries(r.plan||{})){ const a=st.plan[k]=st.plan[k]||[]; for (const x of v) if (!a.includes(x)) a.push(x); }
-      const ids = new Set(st.my.map(m=>m.id)); for (const m of (r.my||[])) if (!ids.has(m.id)) st.my.push(m);
-      st.my = st.my.filter(m=>!st.del[m.id]).sort((a,b)=>(b.at||0)-(a.at||0));
-      if (!st.last && r.last) st.last = r.last;
-    }
-    db.ref = ref; $("syncNote").textContent = "Прогресс синхронизируется между твоими устройствами";
-    rerenderKeep();
-  } catch(e){}
-})();
-(async () => {
-  try {
-    if (!window.claude || !window.claude.use) return;
-    const desk = await window.claude.use("desktop"); if (!desk || desk.fs || !desk.install) return;
-    const b = $("instBtn"), state = await desk.install.state();
-    if (state==="available"){ b.hidden=false; b.onclick=()=>desk.install.request().catch(()=>toast("Не получилось установить")); }
-    if (state==="installed" && desk.install.open){ b.hidden=false; b.textContent="Открыть как приложение"; b.onclick=()=>desk.install.open(); }
-  } catch(e){}
-})();
-}
+})();}
 </script>
 </body>
 </html>
