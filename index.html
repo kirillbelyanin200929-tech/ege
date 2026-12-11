@@ -421,7 +421,7 @@ function home(){
   return `<h1 class="h1">Привет! Готовимся к ЕГЭ</h1><p class="sub">Все курсы, уроки и задания открыты сразу. Занимайся в любом порядке, когда удобно, — без дедлайнов, жизней и штрафов.</p>
   <div class="hero">
     <div class="card"><div class="crumb">${last?"Продолжить":"Начни с первого урока"} · ${esc(cont.s.name)} · ${esc(cont.mod)}</div>
-      <a class="cover lcov" href="#l-${cont.s.id}-${cont.id}" aria-label="Открыть урок: ${esc(cont.name)}"><span class="kd">Урок ${cont.n}</span><span class="pb"></span><span class="cap"><span class="who">${PERSON} Урок ведёт преподаватель</span><b>${esc(cont.name)}</b></span></a>
+      <a class="cover lcov" href="#l-${cont.s.id}-${cont.id}" aria-label="Открыть урок: ${esc(cont.name)}"><span class="kd">Урок ${cont.n}</span><span class="pb"></span><span class="cap"><span class="who">${PERSON} ${(window.TEACHER||{})[cont.s.id] ? "Урок ведёт "+esc(window.TEACHER[cont.s.id]) : "Урок ведёт преподаватель"}</span><b>${esc(cont.name)}</b></span></a>
       <div class="acts"><a class="btn fill" href="#l-${cont.s.id}-${cont.id}">▶ Перейти к уроку</a><a class="btn" href="#c-${cont.s.id}">Весь курс</a></div></div>
     <div><div class="stats">
       <div class="stat"><b>${tot.l}</b><span>из ${tot.L} уроков пройдено</span></div>
@@ -486,7 +486,7 @@ function lesson(l){
     <div class="crumb"><a href="#courses">Курсы</a> / <a href="#c-${s.id}">${esc(s.name)}</a> / Модуль «${esc(l.mod)}»</div>
     <h1 class="h1" style="margin-bottom:14px">Урок ${l.n}. ${esc(l.name)}</h1>
     <div class="lv">
-      <a class="cover ${main.k}" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}" data-lvid="${key}" aria-label="Смотреть урок: ${esc(main.t)}"><span class="kd">${{pl:"Плейлист",srch:"Подборка вебинаров на YouTube"}[main.k]||"Видеоурок"}</span>${seen?`<span class="ok">✓ просмотрено</span>`:""}<span class="pb"></span><span class="cap"><span class="who">${PERSON} Урок ведёт преподаватель</span><b>${esc(main.t)}</b></span></a>
+      <a class="cover ${main.k}" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}" data-lvid="${key}" aria-label="Смотреть урок: ${esc(main.t)}"><span class="kd">${{pl:"Плейлист",srch:"Подборка вебинаров на YouTube"}[main.k]||"Видеоурок"}</span>${seen?`<span class="ok">✓ просмотрено</span>`:""}<span class="pb"></span><span class="cap"><span class="who">${PERSON} ${(window.TEACHER||{})[s.id] ? "Урок ведёт "+esc(window.TEACHER[s.id]) : "Урок ведёт преподаватель"}</span><b>${esc(main.t)}</b></span></a>
       <div class="lvbar"><a class="btn hi" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}" data-lvid="${key}">▶ Смотреть урок</a><button class="btn lvb" data-lvseen="${key}|${esc(main.u)}">${seen?"✓ Просмотрено":"Я посмотрел"}</button><span>${canEmbed(main.u)?"Видео откроется прямо здесь, можно свернуть его в угол и читать конспект. Не показывается — включи VPN.":esc(host(main.u))+" · откроется в браузере. Не грузится — включи VPN."}</span></div>
     </div>
     <div class="acts">
@@ -600,7 +600,7 @@ function render(){
   $("tabBar").innerHTML = navHTML(r.v, true);
   const views = {home, courses, hw:homework, train, formulas, webinars};
   $("app").innerHTML = r.v==="course" ? course(r.s) : r.v==="lesson" ? lesson(r.l) : views[r.v]();
-  $("app").insertAdjacentHTML("beforeend", `<p class="foot">Число заданий и время экзамена — по последним демоверсиям ФИПИ, перед экзаменом сверься с fipi.ru. Видеоуроки ведут преподаватели, записи принадлежат их авторам и открываются на YouTube или там, откуда ты добавил ссылку. Конспекты, домашка и формулы работают прямо в приложении. Версия 2026.12.11-3.</p>`);
+  $("app").insertAdjacentHTML("beforeend", `<p class="foot">Число заданий и время экзамена — по последним демоверсиям ФИПИ, перед экзаменом сверься с fipi.ru. Видеоуроки ведут преподаватели, записи принадлежат их авторам и открываются на YouTube или там, откуда ты добавил ссылку. Конспекты, домашка и формулы работают прямо в приложении. Версия 2026.12.11-4.</p>`);
   save();
 }
 function rerenderKeep(sel){ const y = window.scrollY; render(); window.scrollTo(0,y); if (sel){ const el = document.querySelector(sel); el && el.focus({preventScroll:true}); } }
@@ -686,7 +686,7 @@ window.addEventListener("hashchange", () => { window.scrollTo(0,0); render(); })
 render();
 
 /* ---------- install as an app (PWA) + one-button update ---------- */
-const APP_VERSION = "2026.12.11-3";
+const APP_VERSION = "2026.12.11-4";
 async function latestVersion(){ const r = await fetch("version.json?t="+Date.now(), {cache:"no-store"}); return r.json(); }
 async function doUpdate(){
   toast("Обновляю…");
