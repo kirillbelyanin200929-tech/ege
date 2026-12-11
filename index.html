@@ -204,6 +204,19 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 .addw{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:8px}
 .addw input,.addw select{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
 @media(max-width:760px){.addw{grid-template-columns:minmax(0,1fr)}}
+.vp{position:fixed;z-index:70;background:#0d1230;color:#fff;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #0008;display:flex;flex-direction:column}
+.vp[hidden],.vpbg[hidden]{display:none}
+.vp.big{left:50%;top:50%;transform:translate(-50%,-50%);width:min(1100px,94vw,calc((100vh - 120px)*16/9))}
+.vp.mini{right:16px;bottom:16px;width:min(380px,calc(100vw - 32px))}
+.vpbg{position:fixed;inset:0;background:#0d1230c0;z-index:69}
+.vph{display:flex;align-items:center;gap:6px;padding:8px 10px}
+.vph b{flex:1;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vph button,.vph a{height:36px;min-width:36px;padding:0 10px;border-radius:8px;border:0;background:#ffffff1f;color:#fff;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.vpf{position:relative;aspect-ratio:16/9;background:#000}
+.vpf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vpn2{margin:0;padding:6px 12px 10px;font-size:12px;color:#cfd6ff}
+.vp.mini .vpn2{display:none}
+@media(max-width:900px){.vp.mini{right:8px;width:min(340px,calc(100vw - 16px));bottom:calc(70px + env(safe-area-inset-bottom,0px))}.vp.big{width:100vw;border-radius:0}}
 .pwa{flex:none;margin-left:auto}@media(max-width:600px){.pwa{order:2;min-height:40px}.topbar .search{order:3}}
 .idlg{border:0;border-radius:18px;padding:0;max-width:min(520px,92vw);color:var(--ink);background:var(--bg);box-shadow:0 20px 60px #0006}
 .idlg::backdrop{background:#0d1230aa}
@@ -212,6 +225,11 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 .idlg h4{margin:14px 0 4px;font-size:15px;color:var(--blue)}
 .idlg ol{margin:0;padding-left:20px}
 .idlg li{margin:4px 0}
+.upd{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:10px;background:var(--band);color:#fff;padding:8px 8px 8px 16px;border-radius:14px;box-shadow:0 10px 30px #0005;max-width:94vw}
+.upd[hidden]{display:none}
+.upd span{font-size:14px}
+.upd .x{width:36px;height:36px;border:0;border-radius:8px;background:#ffffff1f;color:#fff;font-size:18px}
+.updside{min-height:40px;border-radius:10px;border:1.5px solid #ffffff55;background:transparent;color:#fff;font-weight:600}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 .foot{color:var(--soft);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
@@ -250,7 +268,7 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
     <nav id="sideNav"></nav>
     <div class="bottom">
       <button class="inst" id="instBtn" hidden>Установить на компьютер</button>
-      <small id="syncNote">Прогресс сохраняется в этом браузере</small>
+      <button class="updside" id="updSide">⟳ Проверить обновления</button><small id="syncNote">Прогресс сохраняется в этом браузере</small>
     </div>
   </aside>
   <div class="content">
@@ -263,6 +281,7 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 </div>
 <nav class="tabbar" id="tabBar" aria-label="Разделы"></nav>
 <div class="toast" id="toast"></div>
+<div class="upd" id="updBar" role="status" hidden><span id="updTxt">Доступно обновление</span><button class="btn hi" id="updGo">⟳ Обновить</button><button class="x" id="updX" aria-label="Позже">×</button></div>
 <dialog class="idlg" id="instDlg"><div class="in">
   <h3>Установить приложение</h3>
   <p style="margin:0;color:var(--soft)">После установки «ЕГЭ» появится на рабочем столе как обычное приложение и будет открываться без интернета. Видео с YouTube по-прежнему нужен интернет.</p>
@@ -271,6 +290,12 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
   <h4>Компьютер (Chrome, Edge, Яндекс Браузер)</h4><ol><li>Нажми значок установки ⊕ справа в адресной строке.</li><li>Или меню ⋮ → «Установить ЕГЭ: подготовка».</li></ol>
   <div class="acts"><button class="btn fill" id="instClose">Понятно</button></div>
 </div></dialog>
+<div class="vpbg" id="vpbg" data-vp="min" hidden></div>
+<div class="vp big" id="vp" role="dialog" aria-label="Видеоплеер" hidden>
+  <div class="vph"><b id="vpT"></b><button id="vpMin" data-vp="min">Свернуть</button><a id="vpExt" href="#" target="_blank" rel="noopener" aria-label="Открыть на сайте">↗</a><button data-vp="close" aria-label="Закрыть">×</button></div>
+  <div class="vpf"><iframe id="vpF" title="Видео" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <p class="vpn2">Не показывается — включи VPN или открой видео на сайте кнопкой ↗. Свернуть — чтобы читать конспект, пока идёт урок.</p>
+</div>
 
 <script src="data/a.js"></script>
 <script src="data/b.js"></script>
@@ -461,8 +486,8 @@ function lesson(l){
     <div class="crumb"><a href="#courses">Курсы</a> / <a href="#c-${s.id}">${esc(s.name)}</a> / Модуль «${esc(l.mod)}»</div>
     <h1 class="h1" style="margin-bottom:14px">Урок ${l.n}. ${esc(l.name)}</h1>
     <div class="lv">
-      <a class="cover ${main.k}" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-lvid="${key}" aria-label="Смотреть урок: ${esc(main.t)}"><span class="kd">${{pl:"Плейлист",srch:"Подборка вебинаров на YouTube"}[main.k]||"Видеоурок"}</span>${seen?`<span class="ok">✓ просмотрено</span>`:""}<span class="pb"></span><span class="cap"><span class="who">${PERSON} Урок ведёт преподаватель</span><b>${esc(main.t)}</b></span></a>
-      <div class="lvbar"><a class="btn hi" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-lvid="${key}">▶ Смотреть урок</a><button class="btn lvb" data-lvseen="${key}|${esc(main.u)}">${seen?"✓ Просмотрено":"Я посмотрел"}</button><span>${esc(host(main.u))} · откроется в приложении YouTube или в браузере. Не грузится — включи VPN.</span></div>
+      <a class="cover ${main.k}" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}" data-lvid="${key}" aria-label="Смотреть урок: ${esc(main.t)}"><span class="kd">${{pl:"Плейлист",srch:"Подборка вебинаров на YouTube"}[main.k]||"Видеоурок"}</span>${seen?`<span class="ok">✓ просмотрено</span>`:""}<span class="pb"></span><span class="cap"><span class="who">${PERSON} Урок ведёт преподаватель</span><b>${esc(main.t)}</b></span></a>
+      <div class="lvbar"><a class="btn hi" href="${esc(main.u)}" target="_blank" rel="noopener" data-wopen="${esc(main.u)}" data-wt="${esc(main.t)}" data-lvid="${key}">▶ Смотреть урок</a><button class="btn lvb" data-lvseen="${key}|${esc(main.u)}">${seen?"✓ Просмотрено":"Я посмотрел"}</button><span>${canEmbed(main.u)?"Видео откроется прямо здесь, можно свернуть его в угол и читать конспект. Не показывается — включи VPN.":esc(host(main.u))+" · откроется в браузере. Не грузится — включи VPN."}</span></div>
     </div>
     <div class="acts">
       <button class="btn ${st.studied[key]?"fill":""}" data-study="${key}">${st.studied[key]?"✓ Урок пройден":"Отметить пройденным"}</button>
@@ -474,16 +499,37 @@ function lesson(l){
   <aside class="plist card"><h3 style="font-size:16px;margin-bottom:6px">${esc(s.name)}: уроки</h3><small style="color:var(--soft)">Пройдено ${stats(s).l} из ${stats(s).L}</small><div class="bar" style="margin:4px 0 10px"><i style="width:${pct(stats(s).l,stats(s).L)}%"></i></div>${ls.map(x=>`<a class="${x.id===l.id?"cur":""}" href="#l-${s.id}-${x.id}"><span class="num ${st.studied[tk(s,x.id)]?"on":""}">${x.n}</span><span>${esc(x.name)}</span></a>`).join("")}
     ${prev?`<div class="acts"><a class="btn ghost" href="#l-${s.id}-${prev.id}">← Предыдущий</a></div>`:""}</aside></div>`;
 }
+/* ---------- in-app video player ---------- */
+const EMBED = !(window.claude && window.claude.use);
+function embedOf(u){
+  try {
+    const x = new URL(u), h = x.hostname.replace(/^(www|m)\./,""), q = x.searchParams;
+    const yt = id => "https://www.youtube-nocookie.com/embed/"+id+"?rel=0&autoplay=1&playsinline=1"+(q.get("t")?"&start="+parseInt(q.get("t")):"");
+    if (h==="youtube.com"){
+      if (x.pathname==="/watch" && q.get("v")) return yt(q.get("v"));
+      if (x.pathname==="/playlist" && q.get("list")) return "https://www.youtube-nocookie.com/embed/videoseries?list="+encodeURIComponent(q.get("list"))+"&rel=0&autoplay=1&playsinline=1";
+      const m = x.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]{6,})/); if (m) return yt(m[1]);
+    }
+    if (h==="youtu.be" && x.pathname.length>3) return yt(x.pathname.slice(1));
+    if (h==="rutube.ru"){ const m = x.pathname.match(/\/video\/([0-9a-f]{20,})/); if (m) return "https://rutube.ru/play/embed/"+m[1]; }
+    if (h==="vk.com" || h==="vkvideo.ru"){ const m = (x.pathname+x.search).match(/video(-?\d+)_(\d+)/); if (m) return "https://vk.com/video_ext.php?oid="+m[1]+"&id="+m[2]+"&hd=2&autoplay=1"; }
+  } catch(e){}
+  return null;
+}
+const canEmbed = u => EMBED && !!embedOf(u);
+function setPlayer(m){ const p=$("vp"); p.className="vp "+m; $("vpbg").hidden = m!=="big"; $("vpMin").textContent = m==="big"?"Свернуть":"Развернуть"; }
+function openPlayer(u, t){ $("vpF").src = embedOf(u); $("vpT").textContent = t || "Видео"; $("vpExt").href = u; $("vp").hidden = false; setPlayer("big"); }
+function closePlayer(){ $("vpF").src = "about:blank"; $("vp").hidden = true; $("vpbg").hidden = true; }
 const KIND = {pl:"Плейлист", v:"Вебинар", ch:"Канал", my:"Моя ссылка"};
 function webCard(w, opts={}){
   const s = byId[w.s], seen = st.wseen[w.u];
   const tags = opts.noTags ? "" : w.l.slice(0,3).map(id=>`<a href="#l-${w.s}-${id}">${esc(tname(s,id))}</a>`).join("") + (w.l.length>3?`<a href="#c-${w.s}">+${w.l.length-3}</a>`:"");
   return `<article class="web ${seen?"seen":""}">
-    <a class="cover ${w.k}" href="${esc(w.u)}" target="_blank" rel="noopener" data-wopen="${esc(w.u)}" aria-label="Смотреть: ${esc(w.t)}"><span class="kd">${KIND[w.k]||"Видео"}</span>${seen?`<span class="ok">✓ смотрел</span>`:""}<span class="pb"></span><span class="hs">${esc(host(w.u))}</span></a>
+    <a class="cover ${w.k}" href="${esc(w.u)}" target="_blank" rel="noopener" data-wopen="${esc(w.u)}" data-wt="${esc(w.t)}" aria-label="Смотреть: ${esc(w.t)}"><span class="kd">${KIND[w.k]||"Видео"}</span>${seen?`<span class="ok">✓ смотрел</span>`:""}<span class="pb"></span><span class="hs">${esc(host(w.u))}</span></a>
     <div class="wb">${opts.subj?`<small style="color:var(--soft)">${esc(s.name)}</small>`:""}<h4>${esc(w.t)}</h4><p>${esc(w.n)}</p>${tags?`<div class="tags">${tags}</div>`:""}
-      <div class="wa"><a class="btn fill" href="${esc(w.u)}" target="_blank" rel="noopener" data-wopen="${esc(w.u)}">Смотреть ↗</a><button class="btn ghost" data-wseen="${esc(w.u)}">${seen?"Не смотрел":"✓ Смотрел"}</button>${w.mine?`<button class="btn ghost" style="flex:none" data-wdel="${w.mine}" aria-label="Удалить ссылку">×</button>`:""}</div></div></article>`;
+      <div class="wa"><a class="btn fill" href="${esc(w.u)}" target="_blank" rel="noopener" data-wopen="${esc(w.u)}" data-wt="${esc(w.t)}">${canEmbed(w.u)?"▶ Смотреть":"Смотреть ↗"}</a><button class="btn ghost" data-wseen="${esc(w.u)}">${seen?"Не смотрел":"✓ Смотрел"}</button>${w.mine?`<button class="btn ghost" style="flex:none" data-wdel="${w.mine}" aria-label="Удалить ссылку">×</button>`:""}</div></div></article>`;
 }
-const vpnNote = `<div class="vpn"><span><b>Как смотреть.</b> Вебинары ведут живые преподаватели. Видео открывается в приложении YouTube или в браузере — если YouTube не грузится, включи VPN и нажми «Смотреть» ещё раз. Ссылки с VK Видео, Rutube и любых других сайтов можно добавить сюда же — они откроются в своём приложении.</span></div>`;
+const vpnNote = EMBED ? `<div class="vpn"><span><b>Как смотреть.</b> Вебинары ведут живые преподаватели. Видео с YouTube, Rutube и VK Видео открываются прямо в приложении — плеер можно свернуть в угол. Если YouTube не показывается, включи VPN. Каналы и поиск открываются на сайте.</span></div>` : `<div class="vpn"><span><b>Как смотреть.</b> Вебинары ведут живые преподаватели. Видео открывается в приложении YouTube или в браузере — если YouTube не грузится, включи VPN и нажми «Смотреть» ещё раз. Ссылки с VK Видео, Rutube и любых других сайтов можно добавить сюда же — они откроются в своём приложении.</span></div>`;
 function webinars(){
   if (!ui.wS) ui.wS = (S.find(s=>st.star[s.id])||S[0]).id;
   const s = byId[ui.wS], list = websOf(s).filter(w=>ui.wF==="all" || !st.wseen[w.u]);
@@ -554,17 +600,19 @@ function render(){
   $("tabBar").innerHTML = navHTML(r.v, true);
   const views = {home, courses, hw:homework, train, formulas, webinars};
   $("app").innerHTML = r.v==="course" ? course(r.s) : r.v==="lesson" ? lesson(r.l) : views[r.v]();
-  $("app").insertAdjacentHTML("beforeend", `<p class="foot">Число заданий и время экзамена — по последним демоверсиям ФИПИ, перед экзаменом сверься с fipi.ru. Видеоуроки ведут преподаватели, записи принадлежат их авторам и открываются на YouTube или там, откуда ты добавил ссылку. Конспекты, домашка и формулы работают прямо в приложении.</p>`);
+  $("app").insertAdjacentHTML("beforeend", `<p class="foot">Число заданий и время экзамена — по последним демоверсиям ФИПИ, перед экзаменом сверься с fipi.ru. Видеоуроки ведут преподаватели, записи принадлежат их авторам и открываются на YouTube или там, откуда ты добавил ссылку. Конспекты, домашка и формулы работают прямо в приложении. Версия 2026.12.11-2.</p>`);
   save();
 }
 function rerenderKeep(sel){ const y = window.scrollY; render(); window.scrollTo(0,y); if (sel){ const el = document.querySelector(sel); el && el.focus({preventScroll:true}); } }
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
+  const vp = e.target.closest("[data-vp]");
+  if (vp){ if (vp.dataset.vp==="min") setPlayer($("vp").classList.contains("big")?"mini":"big"); if (vp.dataset.vp==="close") closePlayer(); return; }
   const w = e.target.closest("[data-wopen],[data-wseen],[data-wdel],[data-ws],[data-wf],[data-lvseen]");
   if (w){ const d = w.dataset;
     if (d.lvseen){ const [k,u]=d.lvseen.split("|"); if (st.seen[k]){ delete st.seen[k]; delete st.wseen[u]; } else { st.seen[k]=1; st.wseen[u]=1; toast("Видео отмечено"); } rerenderKeep(); return; }
-    if (d.wopen){ let ch=false; if (d.lvid && !st.seen[d.lvid]){ st.seen[d.lvid]=1; ch=true; } if (!st.wseen[d.wopen]){ st.wseen[d.wopen]=1; ch=true; } if (ch) setTimeout(()=>rerenderKeep(), 300); return; }
+    if (d.wopen){ if (canEmbed(d.wopen)){ e.preventDefault(); openPlayer(d.wopen, d.wt); } let ch=false; if (d.lvid && !st.seen[d.lvid]){ st.seen[d.lvid]=1; ch=true; } if (!st.wseen[d.wopen]){ st.wseen[d.wopen]=1; ch=true; } if (ch) setTimeout(()=>rerenderKeep(), 300); return; }
     if (d.wseen){ if (st.wseen[d.wseen]) delete st.wseen[d.wseen]; else st.wseen[d.wseen]=1; rerenderKeep(); return; }
     if (d.wdel){ st.wmine=st.wmine.filter(x=>x.id!==d.wdel); st.del[d.wdel]=1; rerenderKeep(); toast("Ссылка удалена"); return; }
     if (d.ws){ ui.wS=d.ws; if (location.hash!=="#webinars") return; rerenderKeep(); return; }
@@ -620,6 +668,7 @@ document.addEventListener("input", e => {
   if (e.target.id==="q") search(e.target.value);
 });
 document.addEventListener("keydown", e => {
+  if (e.key==="Escape" && !$("vp").hidden && $("vp").classList.contains("big")) setPlayer("mini");
   if (e.target.id==="q" && e.key==="Escape"){ e.target.value=""; $("res").classList.remove("on"); }
 });
 function copy(text){ try { navigator.clipboard.writeText(text).then(()=>toast("Скопировано"),()=>toast("Не удалось скопировать")); } catch(e){ toast("Не удалось скопировать"); } }
@@ -636,21 +685,47 @@ function search(v){
 window.addEventListener("hashchange", () => { window.scrollTo(0,0); render(); });
 render();
 
-/* ---------- install as an app (PWA) ---------- */
+/* ---------- install as an app (PWA) + one-button update ---------- */
+const APP_VERSION = "2026.12.11-2";
+async function latestVersion(){ const r = await fetch("version.json?t="+Date.now(), {cache:"no-store"}); return r.json(); }
+async function doUpdate(){
+  toast("Обновляю…");
+  try { const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch(e){}
+  try { const ks = await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); } catch(e){}
+  location.reload();
+}
+async function checkUpdate(manual){
+  try {
+    const j = await latestVersion();
+    if (j.v && j.v !== APP_VERSION){
+      if (manual) return doUpdate();
+      $("updTxt").textContent = "Доступно обновление" + (j.note ? ": " + j.note : "");
+      $("updBar").hidden = false; return;
+    }
+    if (manual) toast("У тебя последняя версия");
+  } catch(e){ if (manual) toast("Нет интернета — проверь позже"); }
+}
 (() => {
   let ev = null;
   const btn = $("pwaBtn"), side = $("instBtn"), dlg = $("instDlg");
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if (standalone){ btn.hidden = true; return; }
-  side.hidden = false; side.textContent = "Установить приложение";
-  const go = async () => {
-    if (ev){ ev.prompt(); const r = await ev.userChoice.catch(()=>null); ev = null; if (r && r.outcome==="accepted") toast("Приложение устанавливается"); return; }
-    if (dlg.showModal) dlg.showModal(); else toast("Открой меню браузера → «Установить приложение»");
-  };
-  btn.onclick = go; side.onclick = go; $("instClose").onclick = () => dlg.close();
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; });
-  window.addEventListener("appinstalled", () => { btn.hidden = true; side.hidden = true; toast("Приложение установлено"); });
+  $("updGo").onclick = doUpdate; $("updX").onclick = () => $("updBar").hidden = true;
+  $("updSide").onclick = () => checkUpdate(true);
+  if (standalone){ btn.textContent = "⟳ Обновить"; btn.onclick = () => checkUpdate(true); }
+  else {
+    side.hidden = false; side.textContent = "Установить приложение";
+    const go = async () => {
+      if (ev){ ev.prompt(); const r = await ev.userChoice.catch(()=>null); ev = null; if (r && r.outcome==="accepted") toast("Приложение устанавливается"); return; }
+      if (dlg.showModal) dlg.showModal(); else toast("Открой меню браузера → «Установить приложение»");
+    };
+    btn.onclick = go; side.onclick = go;
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; });
+    window.addEventListener("appinstalled", () => { btn.textContent = "⟳ Обновить"; btn.onclick = () => checkUpdate(true); side.hidden = true; toast("Приложение установлено"); });
+  }
+  $("instClose").onclick = () => dlg.close();
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+  setTimeout(() => checkUpdate(false), 1500);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(false); });
 })();
 /* ---------- platform: sync, desktop install ---------- */
 (async () => {
