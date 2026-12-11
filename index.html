@@ -292,9 +292,9 @@ main{padding:clamp(18px,3vw,34px) max(3vw,16px) 40px;width:100%;max-width:1240px
 </div></dialog>
 <div class="vpbg" id="vpbg" data-vp="min" hidden></div>
 <div class="vp big" id="vp" role="dialog" aria-label="Видеоплеер" hidden>
-  <div class="vph"><b id="vpT"></b><button id="vpMin" data-vp="min">Свернуть</button><a id="vpExt" href="#" target="_blank" rel="noopener" aria-label="Открыть на сайте">↗</a><button data-vp="close" aria-label="Закрыть">×</button></div>
+  <div class="vph"><b id="vpT"></b><button id="vpMin" data-vp="min">Свернуть</button><a id="vpExt" href="#" target="_blank" rel="noopener" aria-label="Открыть на сайте">Открыть ↗</a><button data-vp="close" aria-label="Закрыть">×</button></div>
   <div class="vpf"><iframe id="vpF" title="Видео" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-  <p class="vpn2">Не показывается — включи VPN или открой видео на сайте кнопкой ↗. Свернуть — чтобы читать конспект, пока идёт урок.</p>
+  <p class="vpn2">Видео не показывается или пишет «недоступно»? Нажми «Открыть ↗» — оно откроется на YouTube. Без VPN YouTube может не грузиться. «Свернуть» — читать конспект, пока идёт урок.</p>
 </div>
 
 <script src="data/a.js"></script>
@@ -600,7 +600,7 @@ function render(){
   $("tabBar").innerHTML = navHTML(r.v, true);
   const views = {home, courses, hw:homework, train, formulas, webinars};
   $("app").innerHTML = r.v==="course" ? course(r.s) : r.v==="lesson" ? lesson(r.l) : views[r.v]();
-  $("app").insertAdjacentHTML("beforeend", `<p class="foot">Число заданий и время экзамена — по последним демоверсиям ФИПИ, перед экзаменом сверься с fipi.ru. Видеоуроки ведут преподаватели, записи принадлежат их авторам и открываются на YouTube или там, откуда ты добавил ссылку. Конспекты, домашка и формулы работают прямо в приложении. Версия 2026.12.11-2.</p>`);
+  $("app").insertAdjacentHTML("beforeend", `<p class="foot">Число заданий и время экзамена — по последним демоверсиям ФИПИ, перед экзаменом сверься с fipi.ru. Видеоуроки ведут преподаватели, записи принадлежат их авторам и открываются на YouTube или там, откуда ты добавил ссылку. Конспекты, домашка и формулы работают прямо в приложении. Версия 2026.12.11-3.</p>`);
   save();
 }
 function rerenderKeep(sel){ const y = window.scrollY; render(); window.scrollTo(0,y); if (sel){ const el = document.querySelector(sel); el && el.focus({preventScroll:true}); } }
@@ -686,7 +686,7 @@ window.addEventListener("hashchange", () => { window.scrollTo(0,0); render(); })
 render();
 
 /* ---------- install as an app (PWA) + one-button update ---------- */
-const APP_VERSION = "2026.12.11-2";
+const APP_VERSION = "2026.12.11-3";
 async function latestVersion(){ const r = await fetch("version.json?t="+Date.now(), {cache:"no-store"}); return r.json(); }
 async function doUpdate(){
   toast("Обновляю…");
